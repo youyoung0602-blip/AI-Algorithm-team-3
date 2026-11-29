@@ -1,526 +1,364 @@
-# PPO 기반 다중 로봇 WAAM 경로 생성 및 안전 스케줄링
+# 휴리스틱 v20 기반 다중 로봇 WAAM 경로 생성 및 안전 스케줄링
 
-Task Generator로 STL 형상을 적층 작업으로 변환하고, PPO로 로봇 배정 선호도를 생성한 뒤 Scheduler v17로 안전한 작업 일정을 구성합니다.
+STL의 층별 단면에서 적층 경로를 생성하고, 형상 제약을 만족하는 경로에 로봇을 배정하여 이동·대기 시간을 줄입니다. 최신 버전은 **휴리스틱 v20**이며, 6개 공개 모델 모두 변경하지 않은 공식 **WAAM Validator v1.0.2**에서 PASS를 확인했습니다.
+
+v20은 얇은 벽의 중심 경로, 성긴 등고선과 부족 영역 보완, 인접 층 경로 재사용을 사용합니다. 기존 v17에서 사용한 PPO 추론·학습 및 체크포인트는 v20 실행에 필요하지 않습니다. 저장소의 `waam_baseline/`은 이전 PPO·v17 실험 코드입니다.
 
 ## 모델별 적용 결과
 
-시간 형식은 `DD:HH:MM:SS`(일:시:분:초)입니다. Makespan은 초 단위로 반올림했습니다.
+Makespan은 생성된 일정에서 모든 로봇의 작업이 끝나는 시각입니다. **생성 시간**은 모델별 별도 Python 프로세스의 시작부터 종료까지 측정한 경과 시간으로, import·경로 생성·스케줄링·CSV 출력 등을 포함하며 설치 및 공식 Validator 실행 시간은 제외합니다.
 
-| 모델 | Makespan (초) | Makespan (DD:HH:MM:SS) | 계산 시간 (DD:HH:MM:SS) | Validator 결과 |
-| --- | ---: | --- | --- | --- |
-| 01 · Honeycomb | 683.98 | 00:00:11:24 | 00:00:46:00 | PASS |
-| 02 · Spiral | 1,865.00 | 00:00:31:05 | 00:02:38:00 | PASS |
-| 03 · Triangular truss | 1,259.23 | 00:00:20:59 | 00:01:08:00 | PASS |
-| 04 · Motor inner | 37,094.55 | 00:10:18:15 | 00:05:31:00 | PASS |
-| 05 · Twisted shell | 100,522.34 | 01:03:55:22 | 00:17:41:00 | PASS |
-| 06 · Angle frame | 5,189.37 | 00:01:26:29 | 00:02:35:00 | PASS |
+아래 생성 시간은 **로컬 Windows 측정값**입니다. Colab 측정값이 아니며, Colab의 모델당 300초 제한 충족 여부는 동봉 노트북에서 별도로 확인해야 합니다. Makespan의 시간 표기는 `DD:HH:MM:SS`(일:시:분:초)이며 초 단위로 반올림했습니다.
 
-Makespan은 로봇 일정의 예정 작업 시간입니다. 계산 시간은 trajectory 생성에 걸린 대략적인 경과 시간으로, 공식 Validator 실행 시간은 제외합니다.
+| 모델 | Makespan (초) | Makespan (DD:HH:MM:SS) | 로컬 생성 시간 (초) | 공식 결과 |
+| --- | ---: | --- | ---: | --- |
+| 01 · Honeycomb | 1,130.15 | 00:00:18:50 | 9.63 | PASS |
+| 02 · Spiral | 2,311.74 | 00:00:38:32 | 16.08 | PASS |
+| 03 · Triangular truss | 1,772.85 | 00:00:29:33 | 9.97 | PASS |
+| 04 · Motor inner | 67,938.37 | 00:18:52:18 | 40.91 | PASS |
+| 05 · Twisted shell | 147,212.00 | 01:16:53:32 | 281.83 | PASS |
+| 06 · Angle frame | 5,828.50 | 00:01:37:09 | 7.33 | PASS |
+
+### v19 대비 Makespan 개선
+
+동일한 원본 STL·config와 공식 Validator v1.0.2를 기준으로 비교했습니다. 경로 자체를 변경했으므로 v19와 형상 지표가 정확히 같지는 않습니다. 아래 개선율은 v19 기준이며, 형상 기준이 달랐던 이전 v17 표와 직접 비교하지 않습니다.
+
+| 모델 | v19 Makespan (초) | v20 Makespan (초) | 감소율 |
+| --- | ---: | ---: | ---: |
+| 01 | 2,149.33 | 1,130.15 | 47.42% |
+| 02 | 4,567.48 | 2,311.74 | 49.39% |
+| 03 | 3,455.26 | 1,772.85 | 48.69% |
+| 04 | 79,503.15 | 67,938.37 | 14.55% |
+| 05 | 181,655.87 | 147,212.00 | 18.96% |
+| 06 | 7,465.98 | 5,828.50 | 21.93% |
+
+### 형상 및 안전 검증 결과
+
+공식 합격 조건은 **전체 Coverage ≥ 98%, 전체 IoU ≥ 98%, 모든 평가 층의 IoU ≥ 98%, 전체 Overfill ≤ 3%**입니다. 로봇 도달 범위·속도·충돌 조건도 함께 충족해야 합니다. **Overfill은 낮을수록 좋으며, 98% 이상으로 높이는 지표가 아닙니다.**
+
+| 모델 | Coverage | IoU | 최저 층 IoU | Overfill | 실패 층 | 충돌 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 01 | 99.7838% | 99.6838% | 99.6837% | 0.1004% | 0 | 0 |
+| 02 | 99.9290% | 99.7834% | 99.7833% | 0.1459% | 0 | 0 |
+| 03 | 99.1486% | 98.8576% | 98.8576% | 0.2943% | 0 | 0 |
+| 04 | 99.9554% | 99.9523% | 99.8506% | 0.0031% | 0 | 0 |
+| 05 | 99.5646% | 99.2500% | 98.4986% | 0.3170% | 0 | 0 |
+| 06 | 99.5580% | 99.5580% | 99.5303% | 0.0000% | 0 | 0 |
+
+표의 상세 수치는 v20 공식 검증 기록을 기준으로 하며, 아래 화면은 첨부 자료에 포함된 v20 검증 결과입니다. 화면 표시값은 반올림되어 있습니다.
 
 ## Validator 적용 결과
 
-### 간트차트
+각 모델의 **검증 결과 화면 → 간트차트** 순서입니다. 이미지는 첨부 자료의 원본 이미지로 교체했으며 저장소 내부 상대 경로를 사용합니다.
 
-Test 1부터 Test 6까지의 결과입니다.
+간트차트의 `D`는 적층, `T`는 비가공 이동, `W`는 대기입니다. 긴 일정은 UI에서 시간 구간별로 묶어 표시될 수 있으므로, 차트의 색상 표시만으로 정확한 상태 시간을 계산하지 않고 공식 결과 파일을 확인합니다.
 
-#### Test 01
+### Test 01 · Honeycomb
 
-![Test 01 간트차트](assets/gantt_01.png)
+![Test 01 v20 공식 Validator PASS 결과](assets/validation_01.png)
 
-#### Test 02
+![Test 01 v20 로봇별 적층·이동·대기 간트차트](assets/gantt_01.png)
 
-![Test 02 간트차트](assets/gantt_02.png)
+### Test 02 · Spiral
 
-#### Test 03
+![Test 02 v20 공식 Validator PASS 결과](assets/validation_02.png)
 
-![Test 03 간트차트](assets/gantt_03.png)
+![Test 02 v20 로봇별 적층·이동·대기 간트차트](assets/gantt_02.png)
 
-#### Test 04
+### Test 03 · Triangular truss
 
-![Test 04 간트차트](assets/gantt_04.png)
+![Test 03 v20 공식 Validator PASS 결과](assets/validation_03.png)
 
-#### Test 05
+![Test 03 v20 로봇별 적층·이동·대기 간트차트](assets/gantt_03.png)
 
-![Test 05 간트차트](assets/gantt_05.png)
+### Test 04 · Motor inner
 
-#### Test 06
+![Test 04 v20 공식 Validator PASS 결과](assets/validation_04.png)
 
-![Test 06 간트차트](assets/gantt_06.png)
+![Test 04 v20 로봇별 적층·이동·대기 간트차트](assets/gantt_04.png)
 
-### 검증 결과 화면
+### Test 05 · Twisted shell
 
-#### Test 01
+![Test 05 v20 공식 Validator PASS 결과](assets/validation_05.png)
 
-![Test 01 검증 결과](assets/validation_01.png)
+![Test 05 v20 로봇별 적층·이동·대기 간트차트](assets/gantt_05.png)
 
-#### Test 02
+### Test 06 · Angle frame
 
-![Test 02 검증 결과](assets/validation_02.png)
+![Test 06 v20 공식 Validator PASS 결과](assets/validation_06.png)
 
-#### Test 03
-
-![Test 03 검증 결과](assets/validation_03.png)
-
-#### Test 04
-
-![Test 04 검증 결과](assets/validation_04.png)
-
-#### Test 05
-
-![Test 05 검증 결과](assets/validation_05.png)
-
-#### Test 06
-
-![Test 06 검증 결과](assets/validation_06.png)
-
-## 알고리즘 수도코드
-
-```text
-Algorithm: Task Generator + PPO-Clip + Scheduler v17
-01 Input: STL M, 설정 C, 정책 πθ; tasks T←∅
-
-A. Task Generator
-02 For each layer ℓ: Aℓ←Slice(M,zℓ), zℓ=zbase+(ℓ+η)h
-03     ℘ℓ←Hatch 후보 ∪ Skeleton 후보
-04     For each P∈℘ℓ: D←Buffer(P,w/2); L←Σe∈P‖eend−estart‖₂
-05         cov←|Aℓ∩D|/|Aℓ|; over←|D\Aℓ|/|Aℓ|; iou←|Aℓ∩D|/|Aℓ∪D|
-06     F←{P: cov≥cmin ∧ over≤omax ∧ iou≥imin}; F=∅이면 종료
-07     U←{P∈F: iou≥i*}; U=∅이면 U←F
-08     P*←argminP∈U [L+0.05w|P|+5max(0,i*−iou)max(L,w)]
-09     P*의 선분에 높이 zℓ를 부여하여 순서대로 T에 추가
-
-B. PPO-Clip Training — 재학습 시에만 수행
-10 정책 πθ·가치함수 Vφ 초기화; 기존 모델 사용 시 20행으로 이동
-11 For each update: πold←πθ; rollout 수집, old log-probability·가치 저장
-12     δt←rt+1+γ(1−dt+1)Vold(st+1)−Vold(st)
-13     Ât←δt+γλ(1−dt+1)Ât+1 (역순); Vt_tar←Ât+Vold(st)
-14     For K epochs and each shuffled mini-batch:
-15         ρt←exp(log πθ(at|st)−log πold(at|st))
-16         Lclip←mean[min(ρtÂt,clip(ρt,1−ε,1+ε)Ât)]
-17         LV←mean[(Vt_tar−Vφ(st))²]; H←mean[−Σaπθ(a|st)log πθ(a|st)]
-18         Ltotal←−Lclip+cvLV−ceH
-19         (θ,φ)←(θ,φ)−αlr∇θ,φLtotal; old log-probability·Ât·Vt_tar는 고정
-
-C. PPO Inference
-20 학습된 정책을 준비하고 환경 초기화; For each task t∈T:
-21     Fr,t←τr+‖xr−pt,start‖₂/vT+‖pt,end,xy−pt,start,xy‖₂/vD
-22     at←argmaxaπθ(a|st); preft←argsortr(Fr,t)[at]; 환경 상태 갱신
-
-D. Scheduler v17 + Validator
-23 Sbest←충돌 검사를 통과한 V15 기본 일정; Cmax(S)←maxrCr(S)
-24 Q←선분을 chain으로 연결; 공통 도달 가능 로봇이 없어지기 직전에 분할
-25 V←동일 층 bundle 구성 및 생성 가능한 adaptive bundle 변형 목록
-26 For k=0,...,19: B←V[k mod |V|]; 비었거나 |B|>300이면 continue
-27     Ok←적층시간 오름차순(k=0), 내림차순(k=1), 순서 교환(k≥2)
-28     S←최소 완료 안전 배정(Ok(B),pref); 충돌 시 지연, 배치 불가 시 분할
-29     S가 존재하고 Cmax(S)<Cmax(Sbest)이며 충돌 검사 통과 시 Sbest←S
-30 최종 충돌 검사 → D/T/W CSV 저장 → 공식 Validator로 결과 평가
-```
-
-$A_\ell$: 목표 단면, $D$: 비드 영역, $w$: 비드 폭, $L$: 경로 길이, $|P|$: 선분 수입니다.
-
-PPO의 action은 로봇 ID가 아닌 **예상 완료 시각 순위**이며, Scheduler에 로봇 선호도로 전달됩니다. 이번 검증은 저장된 PPO 모델을 이용한 추론으로 수행했으며, 수도코드의 PPO-Clip 학습 단계는 재학습 시에만 수행합니다.
+![Test 06 v20 로봇별 적층·이동·대기 간트차트](assets/gantt_06.png)
 
 ## 알고리즘 진행 과정
 
-전체 실행은 `v17_validate.py`에서 관리하며, 경로 생성과 스케줄링은 `safe_scheduler_v17_reach_split.py`에서 수행합니다.
-
 ```text
-STL + 설정 파일
+STL + config.yaml
     ↓
-Task Generator: 적층 경로 생성
+층별 단면 추출 및 동일 단면 캐시 확인
     ↓
-PPO 추론: 로봇 선호도 생성
+인접 층 경로 재사용 후보 생성 → 현재 단면의 형상·도달 조건 재검사
+    ↓ 재사용 불가 시
+얇은 벽: Voronoi 중심 경로
+넓은 단면: 성긴 등고선 + 부족 영역의 중심 경로 보완
     ↓
-V15 기본 일정 생성 및 내부 충돌 검사
+형상·도달 조건을 만족하는 경로 채택 및 경로 연결 순서 정리
     ↓
-V17: Chain 분할 → Bundle 구성 → 처리 순서 탐색
+연속 로봇 배정 일정 / 공간 분할 병렬 일정 후보 계산
     ↓
-더 빠르고 내부 충돌 검사를 통과한 일정 채택
+계산한 후보 중 Makespan이 가장 짧은 일정 선택
     ↓
-최종 내부 검사 → trajectory.csv 저장
+D/T/W trajectory.csv 저장
     ↓
-공식 Validator 검증
+변경하지 않은 공식 Validator v1.0.2로 최종 검증
 ```
 
-### 1. 입력 데이터 준비
+### 1. Task Generator: 적층 경로 생성
 
-- `target.stl`: 적층할 목표 형상
-- `config.yaml`: 층 높이, 비드 폭, 속도, 로봇 위치·도달 범위 및 검증 조건
-- `ppo_fixed_v1.zip`: 사전 학습된 PPO 모델
+STL은 목표 물체의 표면 형상을 나타내며, 로봇이 따라갈 적층 선분을 직접 포함하지 않습니다. Task Generator가 원본 STL을 층별로 절단하고 비드 폭을 고려한 경로를 만듭니다.
 
-실행 스크립트는 선택한 모델의 STL과 설정 파일을 별도 결과 폴더로 복사합니다.
-
-### 2. Task Generator로 적층 경로 생성
-
-1. STL에서 층별 단면을 추출합니다.
-2. 각 단면에서 Hatch·Skeleton 경로 후보를 생성합니다.
-3. 비드 폭을 반영하여 Coverage·Overfill·IoU를 계산합니다.
-4. 형상 제약을 만족하는 후보 중 전체 IoU 목표를 만족하는 후보를 우선합니다.
-5. 경로 길이·선분 수·IoU 부족량을 고려한 비용이 가장 작은 경로를 선택합니다.
-6. 선택 경로를 시작점·끝점·층 번호를 가진 task 목록으로 변환합니다.
-
-### 3. PPO로 로봇 선호도 생성
-
-사전 학습된 PPO 모델을 불러와 task를 순서대로 처리합니다.
-
-- 로봇의 현재 위치와 누적 작업 상태를 관측합니다.
-- 로봇별 예상 완료 시각을 계산합니다.
-- PPO가 예상 완료 시각 순위 0·1·2 중 하나를 선택합니다.
-- 선택 순위를 실제 로봇 ID로 변환하여 선호도로 저장합니다.
-- 환경 상태를 갱신하고 다음 task로 이동합니다.
-
-이 단계는 **추론 과정**이며, 실행 중 추가 학습은 수행하지 않습니다.
-PPO 선호도는 최종 배정을 강제하지 않으며, scheduler에서 완료 시각이 같은 후보를 선택할 때 반영됩니다.
-
-### 4. V15 기본 일정 확보
-
-연결된 선분을 chain으로 구성하고, 같은 층의 가까운 chain들을 bundle로 묶습니다.
-
-Scheduler는 도달 범위와 충돌을 검사하면서 로봇과 시작 시각을 결정합니다.
-필요하면 시작을 지연하거나 bundle·chain을 분할합니다.
-
-생성된 일정은 내부 충돌 검사를 거쳐 v17의 기본 결과로 보존됩니다.
-
-### 5. V17의 Chain 분할 및 Bundle 구성
-
-원래 task 목록에서 chain을 다시 구성하고, chain을 수행할 수 있는 공통 로봇이 없어지기 직전에 분할합니다.
-
-이때 기존 적층 선분의 좌표·방향·chain 내부 순서는 보존합니다.
-
-분할된 chain으로 같은 층의 bundle을 구성하고, 가능한 경우 도달 범위에 따른 adaptive bundle 변형도 준비합니다.
-
-### 6. Bundle 처리 순서 탐색
-
-기본 설정은 20회 탐색입니다.
-
-| 탐색 | 처리 순서 |
+| 처리 | 내용 |
 | --- | --- |
-| 첫 번째 | 적층시간 오름차순 |
-| 두 번째 | 적층시간 내림차순 |
-| 이후 | 내림차순에서 일부 bundle 순서 교환 |
+| 단면 추출 | 원본 STL의 층 중앙 높이에서 목표 단면 생성 |
+| 중심 경로 | 얇은 벽에서 Voronoi 기반 중심 경로로 중복 적층 감소 |
+| 등고선·보완 경로 | 성긴 등고선을 만들고 덮이지 않은 영역만 중심 경로로 보완 |
+| 추가 후보 | 필요하면 더 촘촘한 등고선·중심 경로 결합·기존 경로 생성 방식 검토 |
+| 인접 층 재사용 | 이전 경로를 경계 정합·국소 변형으로 이동한 뒤 현재 원본 단면과 다시 비교 |
+| 정밀도 처리 | 공식 입력 로더와 같은 float32 좌표 표현을 적용하고 지나치게 짧은 선분 정리 |
+| 경로 순서 | 가까운 경로 끝점을 우선 연결하고 필요하면 진행 방향·폐곡선 시작점 조정 |
 
-각 순서에 대해 안전한 후보 일정을 새로 구성합니다.
+생성 단계에서는 Coverage와 IoU에 **최소 98.5%**의 내부 기준을 적용해 공식 기준 98%에 여유를 둡니다. config가 더 엄격하면 그 기준을 따릅니다. 후보 정리·단순화 후 형상을 평가하며, 부적합한 경로를 시간 절약을 위해 그대로 채택하지 않습니다.
 
-- 완료 시각이 가장 빠른 실행 가능한 배정 선택
-- 도달 범위 및 Arm·TCP 충돌 검사
-- 충돌 시 시작 시각 지연 및 대기 삽입
-- 배치 불가 시 bundle·chain 분할 후 재시도
-- 단일 선분도 배치할 수 없으면 해당 후보 거부
+동일 단면은 캐시를 사용합니다. 인접 층은 재사용 후보가 형상·도달 조건을 만족할 때만 재사용하고, 실패하면 현재 단면에서 경로를 새로 생성합니다. 새로 탐색한 후보 중에는 조건을 만족하면서 적층 경로 길이가 짧은 후보를 선택합니다.
 
-Bundle 수가 300개를 초과하는 변형은 추가 탐색을 건너뜁니다.
-따라서 20회 모두 실제 후보 계산으로 이어지는 것은 아닙니다.
+### 2. Scheduler v20: 로봇 배정과 일정 결정
 
-### 7. 최선 일정 선택
+하나의 적층 선분은 Task이고, 연결된 선분은 연속 경로입니다. 공간 분할 일정에서는 같은 XY 격자 안에 있고 **공통으로 도달 가능한 로봇 집합이 같은 선분**을 작업 묶음으로 구성합니다. v17의 Chain·Bundle 순서 탐색과는 구성이 다릅니다.
 
-다음 조건을 모두 만족하는 후보만 현재 최선 일정으로 교체합니다.
-
-1. 현재 최선보다 makespan이 짧음
-2. 내부 충돌 검사를 통과함
-
-더 좋은 후보를 찾더라도 남은 탐색은 계속 진행합니다.
-개선이 없으면 V15 기본 일정을 유지합니다.
-
-### 8. CSV 저장 및 공식 검증
-
-최종 내부 충돌 검사를 통과하면 로봇별 일정을 `trajectory.csv`로 저장합니다.
-
-| Mode | 의미 |
+| 일정 후보 | 처리 방식 |
 | --- | --- |
-| `D` | 적층 |
-| `T` | 이동 |
-| `W` | 대기 |
+| 연속 배정 일정 | 현재 로봇이 수행 가능한 연속 작업을 이어서 처리하고, 필요한 로봇 변경 때 HOME 복귀 |
+| 공간 분할 병렬 일정 | 192·96·384 mm 격자 후보를 검토하여 작업을 묶고, 도달 범위와 안전한 시작 시각을 고려해 배정 |
+| 최종 선택 | 남은 생성 시간 내 계산한 후보 중 Makespan이 가장 짧은 일정 선택 |
 
-이후 공식 Validator가 `target.stl`, `config.yaml`, `trajectory.csv`를 읽어 최종 검증합니다.
+병렬 작업은 HOME에서 시작해 HOME으로 돌아옵니다. 두 작업의 전체 이동 영역으로 만든 Arm·TCP 포락선이 충분히 떨어져 있을 때만 동시 실행하고, 그 외에는 작업 시각을 분리합니다. 병렬 후보는 층별 장벽을 사용하며, 다음 층은 해당 층의 작업이 끝난 뒤 시작합니다.
 
-| 검증 항목 | 내용 |
+로봇을 무조건 고르게 사용하는 것이 목적은 아닙니다. 작은 형상에서는 로봇 교대와 충돌 회피 비용 때문에 한 로봇의 연속 작업이 더 짧은 일정으로 선택될 수 있습니다.
+
+### 3. 공식 Validator: 최종 판정
+
+내부 생성·스케줄 검사는 후보를 만들기 위한 검사입니다. 최종 성공 여부는 공식 Validator의 `status: PASS`로 확인합니다. `CSV READY`만 출력되었다고 공식 검증을 통과한 것은 아닙니다.
+
+| 검사 | 내용 |
 | --- | --- |
-| Status | 전체 PASS / FAIL |
-| Makespan | 일정의 총 작업 시간 |
-| Reach | 로봇별 XY 도달 범위 만족 여부 |
-| Collision | Arm·TCP 충돌 여부 |
-| Shape | Coverage·Overfill·IoU 등 형상 조건 |
+| 입력·속도 | CSV 구조, 로봇 ID, 시간 증가, D/T/W 상태와 이동·적층 속도 |
+| Reach | 로봇 Base 기준 XY 도달 범위 |
+| Collision | Base–TCP Arm Envelope와 TCP 반경 침범 |
+| Shape | 전체 Coverage·Overfill·IoU, 층별 IoU와 실패 층 |
 
-**내부 충돌 검사 통과와 공식 Validator PASS는 별개의 결과이며, 최종 판정은 공식 Validator를 기준으로 확인합니다.**
+## 주요 수식
 
-## 이 문제에 적용한 이유
-
-### 1. Task Generator
-
-STL에는 물체 표면의 형상 정보가 있지만 로봇이 따라갈 적층 선분은 포함되어 있지 않습니다. 따라서 층별 단면을 추출하고 비드 폭을 고려하여 실제 적층 경로를 생성해야 합니다.
-
-Task Generator는 단면마다 형상과 비용을 평가하여 경로를 선택합니다. 3차원 형상을 한 번에 비교하는 대신 각 층에서 경로 후보를 평가할 수 있다는 점을 활용했습니다.Coverage, Overfill, IoU를 평가하고 조건을 만족하는 후보 중 경로 비용이 낮은 경로를 선택합니다.
-
-- **Coverage:** 목표 단면 중 적층 비드가 덮는 비율
-- **Overfill:** 목표 단면 밖으로 초과 적층되는 비율
-- **IoU:** 목표 단면과 비드 영역의 교집합/합집합 비율
-- **선택 기준:** 경로 길이, 선분 수, 목표 IoU 미달 패널티
-
-### 2. PPO (Proximal Policy Optimization)
-
-같은 선분이라도 로봇의 현재 위치와 누적 작업 시간에 따라 적합한 로봇이 달라집니다. 당장 유리한 배정이 이후 작업에서도 유리하다고 보장할 수는 없습니다.
-
-현재 상태와 이후 누적 보상을 고려하는 PPO를 활용하여 상태에 따른 로봇 배정 선호도를 제공하고자 했습니다. 선택한 순위는 Scheduler에 로봇 선호도(`pref`)로 전달됩니다.
-
-- **Training:** rollout 수집, GAE 기반 Advantage 계산, PPO-Clip 목적함수 최적화
-- **Inference:** 현재 상태에 따라 정책 행동 선택 및 로봇 선호도 생성
-- **적용 이유:** 단순 고정 규칙 대신 상태에 따라 달라지는 작업 배정 선호도를 학습하기 위함
-
-| 설정 항목 | 값 | 설명 |
-| --- | --- | --- |
-| Learning rate | 0.0003 | 학습률 |
-| Rollout steps (`n_steps`) | 4,096 | 업데이트 전 환경당 수집 step 수 |
-| Batch size | 64 | 미니배치 크기 |
-| Epochs (`n_epochs`) | 10 | 수집 데이터의 반복 학습 횟수 |
-| Discount factor (`gamma`) | 0.99 | 미래 보상의 할인율 |
-| GAE lambda | 0.95 | Advantage 추정 계수 |
-| Clip range (`epsilon`) | 0.2 | PPO 확률비 clipping 폭 |
-| Entropy coefficient | 0.01 | 엔트로피 항의 가중치 |
-| Value coefficient | 0.5 | 가치함수 손실 가중치 |
-| Max gradient norm | 0.5 | Gradient clipping 기준 |
-| Advantage normalization | True | Advantage 정규화 |
-| Value function clipping | None | 미사용 |
-| Random seed | 42 | 저장된 모델의 난수 시드 |
-| 학습 환경 수 | 1 | 병렬 환경 수 |
-| 목표 학습 step | 20,000 | 설정된 목표 학습량 |
-| 기록된 누적 step | 20,480 | 체크포인트에 기록된 학습량 |
-| 상태 벡터 차원 | 25 | Observation dimension |
-| 행동 공간 | Discrete(3) | 예상 완료 시각 순위 0·1·2 |
-| 추론 방식 | deterministic=True | 최대 확률 action 선택 |
-
-#### Reward 함수
-
-Reward는 `algorithm/environment/waam_env.py`의 `step()` 함수에서 계산합니다.
+목표 단면을 $A_ell$, 경로를 $P_ell$, 비드 폭을 $w$라 하면 적층 영역은 다음과 같습니다.
 
 $$
-r_t =
--\left(M_{t+1}-M_t\right)
--0.5\frac{\sigma(\boldsymbol{\tau}_{t+1})}{\mu(\boldsymbol{\tau}_{t+1})}
--0.2\frac{\tau_{a,t+1}-\min_i\tau_{i,t+1}}{1000}
-+20\,\mathbb{1}_{\mathrm{done}}
+D_ell=igcup_{pin P_ell}operatorname{Buffer}(p,w/2)
 $$
 
-충돌은 보상함수의 페널티로 반영하지 않고, 스케줄러의 별도 안전 제약으로 처리한다. PPO는 작업 시간과 부하를 고려한 배정 선호도를 제공하며, 스케줄러는 충돌 검사와 시작 시각 조정을 통해 실행 가능한 일정을 구성한다.
+$$
+mathrm{Coverage}_ell=rac{|A_ellcap D_ell|}{|A_ell|},qquad
+mathrm{Overfill}_ell=rac{|D_ellsetminus A_ell|}{|A_ell|},qquad
+mathrm{IoU}_ell=rac{|A_ellcap D_ell|}{|A_ellcup D_ell|}
+$$
 
-| 기호 | 의미 |
-| --- | --- |
-| $M_t$ | 배정 전 환경 내부 makespan |
-| $M_{t+1}$ | 배정 후 환경 내부 makespan |
-| $\boldsymbol{\tau}_{t+1}$ | 배정 후 로봇별 누적 이동·적층 시간 벡터 |
-| $\sigma,\mu$ | 로봇별 누적 시간의 표준편차와 평균 |
-| $\tau_{a,t+1}$ | 선택된 로봇의 배정 후 누적 시간 |
-| $\mathbb{1}_{\mathrm{done}}$ | 모든 작업 완료 시 1, 그 외 0 |
+이는 층별 면적 기준의 식입니다. 공식 전체 지표는 각 층의 면적과 높이를 반영한 체적을 이용해 계산합니다.
 
-##### 설계 의도
+적층 경로의 길이와 선분별 소요 시간은 다음과 같습니다.
 
-- **Makespan 증가 억제:** 작업 배정으로 증가한 최대 누적 시간에 페널티를 부여합니다.
-- **작업 불균형 완화:** 로봇별 누적 시간의 표준편차를 평균으로 나눈 값에 페널티를 부여합니다.
-- **부하 집중 억제:** 선택된 로봇과 가장 여유 있는 로봇의 누적 시간 차이에 페널티를 부여합니다.
-- **완료 보너스:** 모든 작업을 완료하면 +20의 보상을 부여합니다.
+$$
+L(P_ell)=sum_{ein P_ell}|mathbf p_e^{end}-mathbf p_e^{start}|_2,qquad
+t_e=egin{cases}|Deltamathbf p_e|_2/v_D & (D)\|Deltamathbf p_e|_2/v_T & (T)end{cases}
+$$
 
-평균 누적 시간이 0이면 불균형 항은 0으로 처리합니다.
-부하 항의 1000은 시간 정규화 계수의 기본값입니다.
+$v_D$는 적층 속도, $v_T$는 비가공 이동 속도이며, $W$는 위치를 유지하는 대기 구간입니다. 최종 목적은 로봇별 완료 시각 $C_r$의 최댓값인 Makespan을 줄이는 것입니다.
 
-이 reward는 환경 내부의 이동·적층 시간을 기준으로 계산하며,
-scheduler가 추가하는 충돌 회피 대기 시간은 직접 반영하지 않습니다.
-도달 범위와 충돌 여부는 scheduler 및 공식 Validator에서 별도로 검사합니다.
+$$
+C_{max}=max_r C_r
+$$
 
-> 위 식은 현재 환경 코드 기준이며, 기존 체크포인트의 학습 당시에도
-> 동일한 식을 사용했는지는 학습 당시 코드와 로그를 통해 확인해야 합니다.
+## 알고리즘 수도코드
 
-### 3. Scheduler v17
-
-작업을 로봇별로 안전하게 배정하고 순서 및 시점을 조정해 Makespan을 줄입니다.
-
-| 역할 | 설명 |
-|---|---|
-| Task Assignment | 로봇의 도달 범위와 선호도를 고려한 작업 배정 |
-| Task Sequencing | Chain/Bundle 처리 순서 탐색 |
-| Scheduling | 로봇별 시작·종료 시각과 대기시간 조정 |
-| Collision Avoidance | 충돌 발생 시 작업 지연 또는 Bundle 분할 |
-| Makespan Optimization | 충돌 검사에 통과하면서 기존 일정보다 짧은 일정 채택 |
-
-보고서의 Scheduler v17은 충돌 검사를 통과한 **V15 기본 일정**을 초기 해로 삼고, Bundle 변형 및 작업 순서 후보를 탐색합니다. 후보 일정이 안전하며 Makespan이 더 짧을 때만 최적 일정을 갱신합니다.
-
-#### Bundle의 역할
-
-**Bundle**은 같은 Layer에 있는 인접 Chain을 묶어 연속 작업하도록 구성하는 단위입니다. 즉 **같은 층의 여러 chain을 하나의 작업 단위로 묶은 것**으로 볼 수 있습니다.
-
-- **Task:** 하나의 적층 선분
-- **Chain:** 연결된 적층 선분들의 연속 경로
-- **Bundle:** 같은 층의 가까운 chain들을 묶은 배정 단위
-
-<img width="2305" height="1607" alt="bundle_explained" src="https://github.com/user-attachments/assets/a840cd60-4c3d-41c0-a1d0-b53b1d89072e" />
+아래는 실제 v20 구현의 주요 흐름을 약 30줄로 정리한 것입니다. PPO 학습·추론 단계는 없습니다.
 
 ```text
-적층 선분(Task) → 연속 경로(Chain) → 작업 묶음(Bundle)
+Algorithm: Quality-gated Task Generator + Heuristic Scheduler v20
+01 Input: 원본 STL M, 설정 C, 모델별 생성 예산 B=300초
+02 타이머 시작; 경로 목록 T←∅, 단면 캐시 K←∅
+03 For each layer ℓ:
+04     Aℓ←Slice(M, zbase+(ℓ+1/2)h); 빈 단면은 건너뜀
+05     정규화한 Aℓ가 K에 있으면 캐시 경로 사용
+06     Else: Pℓ←이전 경로의 경계 정합·국소 변형 후보
+07         Pℓ←단순화·float32 좌표화·짧은 선분 정리
+08         Dℓ←⋃p∈Pℓ Buffer(p,w/2)
+09         cov←|Aℓ∩Dℓ|/|Aℓ|; over←|Dℓ\Aℓ|/|Aℓ|
+10         iou←|Aℓ∩Dℓ|/|Aℓ∪Dℓ|
+11         F(P)←Reach(P) ∧ cov≥cgen ∧ iou≥igen ∧ over≤omax
+12         If 재사용 후보가 없거나 F(Pℓ)가 거짓:
+13             얇은 벽이면 Voronoi 중심 경로 후보 생성·평가
+14             미채택이면 성긴 등고선 후보 생성·평가
+15             미채택이면 부족 영역의 중심 경로로 보완·평가
+16             필요 시 촘촘한 등고선·결합 경로·기존 방식 평가
+17             평가한 실행 가능 후보 중 L(P)=Σe‖Δpe‖₂가 짧은 경로 채택
+18             채택 후보가 없으면 실패 종료; 형상 기준은 낮추지 않음
+19             가까운 끝점 우선으로 경로 순서·방향 정리
+20         K[Aℓ]←채택 경로와 형상 지표
+21     설정의 TCP 높이 기준을 적용해 (ℓ,zℓ,Pℓ)를 T에 추가
+22 Sbest←도달 가능한 연속 작업을 유지하는 로봇 배정 일정
+23 For pitch∈[192,96,384]:
+24     남은 시간이 부족하면 추가 후보 계산 중단
+25     XY 격자·공통 도달 로봇 집합별로 적층 선분을 묶음
+26     작업을 배정하고 Arm·TCP 포락선 조건에 맞춰 동시 실행 또는 시각 분리
+27     Cmax(S)=maxr Cr(S); 더 짧은 후보이면 Sbest←S
+28 Sbest를 D/T/W trajectory.csv로 저장; 생성 예산 확인
+29 생성 시간·경로·스케줄 지표를 generation.json에 기록
+30 원본 M·C·CSV로 공식 Validator 실행 후 최종 PASS/FAIL 저장
 ```
-1. Chain 위치와 거리 분석
-2. 동일 층의 인접 Chain을 Bundle로 구성
-3. Chain 사이 직접 Travel 경로 생성
-4. 충돌 및 작업 가능 여부 확인
-5. 배치 불가능하거나 충돌 시 Bundle을 더 작은 단위로 분할
 
-#### Bundle의 주요 역할과 기대 효과
-
-| 주요 역할 | 설명 | 기대 효과 |
-| --- | --- | --- |
-| 이동 거리 감소 | Chain 간 직접 이동 | 불필요한 경로 감소 |
-| 작업 연속성 확보 | 안전한 작업을 묶어서 처리 | 비가공 이동 시간 감소 |
-| 스케줄링 효율화 | Chain 그룹을 하나의 배정 단위로 구성 | 작업 순서 결정 효율 향상 |
-| 충돌 방지 지원 | 배치 불가·충돌 시 지연 또는 Bundle 분할 | 안전한 작업 일정 구성 |
-| Makespan 단축 | 이동·대기를 줄이도록 일정 탐색 | 전체 작업 시간 단축 및 생산성 향상 |
-
-Bundle은 불필요한 HOME 왕복과 비가공 이동시간을 줄이는 데 기여할 수 있습니다. 단, 실제 개선 폭은 동일 조건의 Bundle 적용 전후 비교로 확인해야 합니다.
+$c_{gen}$·$i_{gen}$은 config 기준과 0.985 중 큰 값입니다. $o_{max}$는 config의 Overfill 상한입니다. 공식 최종 검증에는 원본 config의 기준을 그대로 사용합니다.
 
 ## 알고리즘의 특징과 장단점
 
-| 구성 요소 | 특징 | 장점 | 한계 |
-| --- | --- | --- | --- |
-| Task Generator | 층별 단면에서 후보를 생성하고, 형상 제약을 만족하는 경로 중 비용이 작은 경로 선택 | Coverage·Overfill·IoU를 고려하면서 경로 길이와 선분 분절을 줄일 수 있음 | 후보를 반복 평가하므로 계산량이 큼 |
-| PPO | 로봇 위치·누적 작업 상태를 바탕으로 예상 완료 시각 순위 중 하나를 선택 | 고정 규칙 대신 상태에 따른 배정 선호도를 학습할 수 있음 | 학습 조건과 다른 형상에서도 성능이 유지되는지 확인 필요 |
-| Scheduler v17 · Bundle | 도달 범위에 맞게 chain을 분할하고 bundle 처리 순서를 탐색 | 선분별 배정 부담을 줄이고, 연속 작업을 통해 HOME 왕복과 이동을 줄일 수 있음 | 제한된 순서 탐색이므로 전역 최적해를 보장하지 않음 |
+| 구성 | 특징·장점 | 한계 |
+| --- | --- | --- |
+| Task Generator | 중복 적층을 줄이고 부족 영역을 선택적으로 보완 | 단면 형상에 따라 중심 경로·보완 경로 계산 비용 증가 |
+| 인접 층 경로 재사용 | 유사한 층의 경로 계산을 줄이되 현재 단면의 품질 재검사 | 형상이 크게 변하면 재사용 불가, 새 경로 생성 필요 |
+| 작업 묶음·스케줄러 | 연속 작업과 병렬 배정을 비교해 이동·대기 감소 | 보수적 포락선 검사로 일부 가능한 병렬 작업을 놓칠 수 있음 |
+| 시간 제한 | 모델별 생성 예산 안에서 후보 수를 조절 | 모든 후보를 항상 계산하지 않으며 전역 최적해를 보장하지 않음 |
+
+v20은 학습 모델을 사용하는 알고리즘이 아니라 **형상 제약을 검사하는 휴리스틱 알고리즘**입니다. 별도의 학습 데이터·PPO 체크포인트 없이 실행합니다.
 
 # Validator 실행 방법
 
-`v17_validate.py`는 적층 경로 생성부터 공식 Validator 검증까지 자동으로 실행하는 스크립트입니다.
+## 1. v20 실행 파일 준비
 
-## 1. 전체 실행 흐름
-
-```text
-v17_validate.py
-    │
-    ├─ 선택 모델의 target.stl · config.yaml 복사
-    │
-    ├─ safe_scheduler_v17_reach_split.py 실행
-    │   ├─ Task Generator → 적층 task 생성
-    │   ├─ PPO 추론 → 로봇 선호도 생성
-    │   ├─ Scheduler v17 → 안전한 일정 생성·탐색
-    │   ├─ 내부 충돌 검사
-    │   └─ trajectory.csv 저장
-    │
-    ├─ 공식 Validator 실행
-    └─ 검증 결과 및 로그 저장
-```
-
-## 2. 단계별 처리 내용
-
-| 단계 | 주요 함수·코드 | 처리 내용 |
-| --- | --- | --- |
-| 입력 준비 | `v17_validate.py` | 모델 선택, 결과 폴더 생성, STL·설정 파일 복사 |
-| Task 생성 | `build_scenario()` | 층별 Hatch·Skeleton 후보를 평가하여 적층 선분 생성 |
-| PPO 추론 | `PPO.load()` · `model.predict()` · `env.step()` | 저장된 모델로 task별 로봇 선호도 생성 |
-| 스케줄링 | `schedule_v17()` | v15 기본 일정 확보, 도달 범위 분할, bundle 구성·순서 탐색 |
-| 내부 검사 | `audit()` | 최종 일정의 내부 충돌 검사 |
-| CSV 저장 | `write_validator_csv()` | 적층(D)·이동(T)·대기(W) 일정 저장 |
-| 공식 검증 | `waam_validator.cli run` | 도달 범위·충돌·형상을 검사하고 결과 산출 |
-
-- PPO는 저장된 모델을 사용하며 실행 중 추가 학습하지 않습니다.
-- v17은 더 빠르고 내부 충돌 검사를 통과한 후보만 채택합니다.
-- 개선된 후보가 없으면 v15 기본 일정을 유지합니다.
-
-## 3. 경로 생성부터 검증까지 실행
-
-현재 PC의 Downloads에 준비된 파일 기준입니다.
-PowerShell에서 아래 명령을 실행합니다.
-
-### 실행 경로 설정
-
-```powershell
-$python = 'C:\Users\yenni\Downloads\.venv\Scripts\python.exe'
-$script = 'C:\Users\yenni\Downloads\v17_validate.py'
-$result = 'C:\Users\yenni\Downloads\v17_run_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
-```
-
-### 모델 선택 및 실행
-
-아래 명령 중 원하는 하나를 선택합니다.
-
-```powershell
-# 01번 실행
-& $python -B $script $result '01'
-
-# 01·02·03·06번 순차 실행
-& $python -B $script $result '01,02,03,06'
-
-# 전체 모델 순차 실행
-& $python -B $script $result '01,02,03,04,05,06'
-```
-
-`v17_validate.py` 상단의 `repo`는 프로젝트 위치를 가리킵니다.
-프로젝트를 다른 위치로 옮겼다면 해당 경로를 수정해야 합니다.
-
-```python
-repo = Path(r'C:\Users\yenni\OneDrive\바탕 화면\AI-Algorithm-team-3')
-```
-
-## 4. 기존 trajectory만 검증
-
-이미 생성된 `trajectory.csv`가 있다면 경로 생성 없이 공식 Validator만 실행할 수 있습니다.
-
-### 필요한 파일
+아래 실행 절차는 기존에 별도로 정리한 **v20 배포본의 `실행코드` 폴더**를 기준으로 합니다. 배포본은 생성 코드·테스트·원본 Validator 소스·공개 모델 입력과 Colab 노트북을 포함합니다.
 
 ```text
-검증할_폴더/
+AI-Algorithm-team-3/
+└── v20_개선본/
+    ├── CSV_최종/
+    ├── 비교결과/
+    └── 실행코드/
+```
+
+현재 GitHub의 `waam_baseline/`은 이전 v17 코드입니다. 이번 README·사진 갱신에는 v20 실행 코드나 배포 ZIP의 업로드를 포함하지 않았습니다. 아래 명령을 실행하려면 기존 v20 배포본이 먼저 준비되어 있어야 합니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| `heuristic_v20.py` | 생성 예산 관리, 경로 생성, 스케줄 후보 비교, CSV 출력 |
+| `geometry_v20.py` | 중심·등고선 경로, 형상 평가, 인접 층 재사용 |
+| `scheduler_v20.py` | 로봇 배정, 병렬 안전 검사, 시간 계산 및 CSV 내보내기 |
+| `geometry_v18.py` | 공통 STL slicing·등고선 생성과 경로 생성 fallback |
+| `run_validation.py` | 선택 모델을 순서대로 생성·공식 검증하고 결과 집계 |
+| `validate_official.py` | 동봉한 원본 공식 Validator API 실행 |
+| `test_v20.py` | 경로 품질·재사용·좌표 정밀도·순서 변경 검사 |
+| `WAAM_Validator-main/` | 변경하지 않은 공식 Validator v1.0.2 소스와 입력 |
+
+## 2. 로컬에서 경로 생성부터 공식 검증까지 실행
+
+Python 3.11 환경의 Windows PowerShell 기준입니다. v20 배포본을 둔 프로젝트 폴더에서 실행합니다.
+
+```powershell
+Set-Location .\v20_개선본\실행코드
+
+py -3.11 -m venv .venv
+$python = Join-Path (Get-Location) '.venv\Scripts\python.exe'
+& $python -m pip install -r .\WAAM_Validator-main\requirements.lock -r .\requirements_extra.txt
+& $python -B -m unittest test_v20 -v
+
+$out = Join-Path (Get-Location) ('results_' + (Get-Date -Format 'yyyyMMdd_HHmmss'))
+& $python -B -X utf8 .\run_validation.py --out $out --cases '01,02,03,04,05,06' --budget 300
+```
+
+`--out`에는 새 결과 폴더를 사용합니다. 기존 모델별 결과 폴더를 덮어쓰지 않습니다. 모델을 선택하려면 마지막 명령의 `--cases`만 변경합니다.
+
+```powershell
+# Test 05만 생성·검증
+& $python -B -X utf8 .\run_validation.py --out .\results_test05 --cases '05' --budget 300
+
+# CSV 생성만 수행: 공식 PASS 여부는 아직 확인되지 않음
+& $python -B -X utf8 .\run_validation.py --out .\results_generate_only --cases '01' --budget 300 --generation-only
+```
+
+300초는 **모델 1개당 생성 제한**입니다. 설치·단위 테스트·공식 검증 시간을 포함한 명령 전체 경과 시간과 구분합니다. 05번의 공식 검증은 경로 생성보다 훨씬 오래 걸릴 수 있습니다. 실행 종료 후 `RESULTS.json`의 `generation_wall_s`, `within_budget`, 공식 `summary.status`를 함께 확인합니다.
+
+## 3. Colab에서 실행
+
+1. v20 배포본의 `실행코드/Colab_v20.ipynb`를 Google Colab에서 엽니다.
+2. 업로드 셀에서 같은 폴더의 `WAAM_heuristic_v20_package.zip`을 업로드합니다.
+3. 전체 셀을 순서대로 실행합니다. 의존성 설치는 생성 타이머 전에 수행합니다.
+4. 모델별 생성 시간·Makespan·형상·충돌 결과를 확인합니다.
+5. 마지막 셀에서 CSV와 공식 보고서를 포함한 결과 ZIP을 내려받습니다.
+
+노트북은 CPU·메모리·실행 환경 정보를 `COLAB_HARDWARE.json`에 저장합니다. 같은 Colab 서비스라도 실제 CPU와 부하가 달라질 수 있으므로, 동일한 측정 조건인지 기록과 함께 비교합니다. 이 README의 로컬 생성 시간을 Colab 시간으로 대체해서 사용하지 않습니다.
+
+## 4. 이미 생성된 CSV만 공식 검증
+
+검증할 폴더에는 다음 세 파일이 있어야 합니다.
+
+```text
+my_job/
 ├── target.stl
 ├── config.yaml
 └── trajectory.csv
 ```
 
-### 실행 명령
+v20 배포본의 `실행코드` 폴더에서 실행합니다.
 
 ```powershell
-$python = 'C:\Users\yenni\Downloads\.venv\Scripts\python.exe'
-$repo = 'C:\Users\yenni\OneDrive\바탕 화면\AI-Algorithm-team-3'
+$python = Join-Path (Get-Location) '.venv\Scripts\python.exe'
+$env:PYTHONPATH = Join-Path (Get-Location) 'WAAM_Validator-main\src'
+& $python -B -X utf8 .\validate_official.py .\my_job
 
-$env:PYTHONPATH = "$repo\validator\src"
-$env:PYTHONIOENCODING = 'utf-8'
-
-# 검증할 모델 폴더 지정
-$case = 'C:\Users\yenni\Downloads\v17_validation_20261010\01'
-
-# 공식 Validator 실행
-& $python -B -m waam_validator.cli run $case
+# 공식 Validator UI에서 결과·간트차트 확인
+& $python -B -m waam_validator.cli ui .\my_job
 ```
-
-`$case`를 검증하려는 폴더 경로로 변경합니다.
 
 ## 5. 결과 파일 확인
 
-전체 실행 시 결과는 다음 구조로 저장됩니다.
-
 ```text
-v17_run_날짜_시간/
-├── results_01.json
-└── 01/
-    ├── target.stl
-    ├── config.yaml
-    ├── trajectory.csv
-    ├── scheduler.log
-    ├── validator.log
-    └── output/
-        └── 날짜_시간/
-            └── summary.json
+results_날짜_시간/
+├── RESULTS.json
+├── 01/
+│   ├── target.stl
+│   ├── config.yaml
+│   ├── trajectory.csv
+│   ├── generation.json
+│   ├── generation.log
+│   ├── validator.log
+│   └── output/
+│       └── 날짜_시간/
+│           ├── summary.json
+│           ├── validation_report.md
+│           ├── robot_metrics.csv
+│           ├── layer_metrics.csv
+│           ├── collision_events.csv
+│           ├── validation_inputs.json
+│           └── run.log
+└── 02/ ... 06/
 ```
 
-| 파일 | 내용 |
+| 파일 | 확인할 내용 |
 | --- | --- |
 | `trajectory.csv` | 로봇별 적층·이동·대기 일정 |
-| `scheduler.log` | 경로 생성·스케줄 탐색·내부 검사 기록 |
-| `validator.log` | 공식 Validator 실행 기록 |
-| `summary.json` | 공식 검증 판정과 상세 수치 |
-| `results_*.json` | 선택 모델들의 실행·검증 결과 요약 |
+| `generation.json` | 생성 시간, 단면별 품질, 선택 스케줄, 입력 파일 해시 |
+| `RESULTS.json` | 모델별 전체 생성 경과 시간·300초 여부·공식 결과 |
+| `summary.json` | 최종 PASS/FAIL, Makespan, Reach, Collision, Shape |
+| `layer_metrics.csv` | 최저 층 IoU와 실패 층을 포함한 층별 지표 |
+| `validation_report.md` | 사람이 읽는 공식 검증 보고서 |
 
-## 6. 최종 검증 항목
+## 재현성과 적용 범위
 
-| 항목 | 의미 |
-| --- | --- |
-| Status | 전체 PASS / FAIL |
-| Makespan | 로봇 일정의 총 작업 시간 |
-| Reach | 로봇별 XY 도달 범위 만족 여부 |
-| Collision | Arm·TCP 충돌 검사 결과 |
-| IoU | 목표 형상과 적층 형상의 일치 정도 |
-
-**최종 성공 여부는 공식 Validator의 `status: PASS`로 확인합니다.**
-
-내부 충돌 검사 통과나 `COMPLETE` 출력만으로는 공식 검증 통과를 의미하지 않습니다.
+- 최신 표는 v20 공식 검증 기록을 사용하며, 이전 v17 결과를 섞지 않습니다.
+- 원본 STL·config와 공식 Validator 소스를 변경하지 않았습니다.
+- 동봉한 공식 소스의 기준 ZIP SHA-256은 `95b0435907b4ee6b6e7bbdf5e984be9b23409108ce5aa30f8d8dfe30a4b9748f`입니다.
+- 최종 판정은 공식 `PASS`와 세부 지표를 기준으로 하며, 생성 로그나 이미지 표시만으로 대체하지 않습니다.
+- 이 검증은 계획 단계의 기하·속도·일정 조건을 대상으로 합니다. 실제 로봇 관절 자세, 열·용융풀·응력 등 물리 공정 전체를 모델링하지 않습니다.
