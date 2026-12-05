@@ -1,0 +1,133 @@
+{
+  "schema_version": "4.0",
+  "validator_version": "1.0.2",
+  "status": "PASS",
+  "input": {
+    "directory": "C:\\Users\\yenni\\Downloads\\waam_heuristic_v22\\trial_v1\\05",
+    "trajectory_rows": 628363,
+    "target_watertight": true
+  },
+  "schedule": {
+    "makespan_s": 139642.31890189784,
+    "robot_completion_s": {
+      "1": 139642.31890189784,
+      "2": 139642.31890189784,
+      "3": 139642.31890189784
+    },
+    "workload_imbalance_s": 0.0,
+    "normalized_imbalance": 0.0
+  },
+  "reach": {
+    "distance_basis": "XY",
+    "passed": true,
+    "robots": [
+      {
+        "robot_id": 1,
+        "passed": true,
+        "xy_reach_radius_mm": 1500.0,
+        "maximum_xy_distance_mm": 1268.1319175642768,
+        "minimum_xy_margin_mm": 231.86808243572318,
+        "xy_utilization_ratio": 0.8454212783761845,
+        "xy_violation_point_count": 0,
+        "first_xy_violation_s": null,
+        "last_xy_violation_s": null
+      },
+      {
+        "robot_id": 2,
+        "passed": true,
+        "xy_reach_radius_mm": 1500.0,
+        "maximum_xy_distance_mm": 1355.5748097643886,
+        "minimum_xy_margin_mm": 144.42519023561135,
+        "xy_utilization_ratio": 0.9037165398429258,
+        "xy_violation_point_count": 0,
+        "first_xy_violation_s": null,
+        "last_xy_violation_s": null
+      },
+      {
+        "robot_id": 3,
+        "passed": true,
+        "xy_reach_radius_mm": 1500.0,
+        "maximum_xy_distance_mm": 1356.8598705456363,
+        "minimum_xy_margin_mm": 143.14012945436366,
+        "xy_utilization_ratio": 0.9045732470304242,
+        "xy_violation_point_count": 0,
+        "first_xy_violation_s": null,
+        "last_xy_violation_s": null
+      }
+    ]
+  },
+  "collision": {
+    "passed": true,
+    "collision_event_count": 0,
+    "arm_envelope": {
+      "enabled": true,
+      "passed": true,
+      "event_count": 0,
+      "minimum_safety_margin_mm": 0.230069026046408,
+      "centerline_distance_at_worst_mm": 250.2300690260464,
+      "required_distance_at_worst_mm": 250.0,
+      "capsule_surface_clearance_at_worst_mm": 50.23006902604641,
+      "pair": [
+        2,
+        3
+      ],
+      "time_s": 117954.28435904137,
+      "closest_points_xy_mm": [
+        [
+          290.47418212890625,
+          30.487674713134766
+        ],
+        [
+          260.4389953613281,
+          -217.93328857421875
+        ]
+      ],
+      "tcp_positions_xy_mm": [
+        [
+          -833.6905517578125,
+          0.0
+        ],
+        [
+          290.47418212890625,
+          30.487674713134766
+        ],
+        [
+          260.4389953613281,
+          -217.93328857421875
+        ]
+      ]
+    },
+    "tcp_radius": {
+      "enabled": true,
+      "passed": true,
+      "event_count": 0,
+      "minimum_distance_mm": 250.2300690260464,
+      "required_distance_at_minimum_mm": 200.0,
+      "pair": [
+        2,
+        3
+      ],
+      "time_s": 117954.28435904137
+    }
+  },
+  "shape": {
+    "passed": true,
+    "target_volume_mm3": 31086145.215244643,
+    "deposited_volume_mm3": 30839223.76162645,
+    "intersection_volume_mm3": 30724587.459404808,
+    "underfill_volume_mm3": 361557.8097439454,
+    "overfill_volume_mm3": 114636.30231350678,
+    "coverage": 0.9883691672500285,
+    "underfill_ratio": 0.011630834483995059,
+    "overfill_ratio": 0.0036876975745866727,
+    "iou": 0.9847377522324273,
+    "failed_layer_count": 0,
+    "evaluated_layer_count": 350,
+    "failed_layer_ratio": 0.0,
+    "target_mesh_volume_mm3": 31085916.270923536,
+    "target_volume_discrepancy_ratio": 7.36488894558544e-06
+  },
+  "failure_reasons": [],
+  "issues": [],
+  "output_directory": "C:\\Users\\yenni\\Downloads\\waam_heuristic_v22\\trial_v1\\05\\output\\2026-12-01_185859"
+}

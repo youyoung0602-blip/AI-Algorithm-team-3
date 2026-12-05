@@ -1,0 +1,16 @@
+2026-11-12 23:33:03,528 | INFO | WAAM Validator version 1.0.2
+2026-11-12 23:33:04,081 | INFO | Loading configuration
+2026-11-12 23:33:04,106 | INFO | Loading trajectory
+2026-11-12 23:33:09,000 | INFO | Loaded 740097 trajectory rows
+2026-11-12 23:33:12,883 | INFO | Loaded target: 108288 faces, watertight=True
+2026-11-12 23:33:13,095 | INFO | Schedule: makespan=395220.422 s, workload_imbalance=0.000 s (0.000%)
+2026-11-12 23:33:13,096 | INFO | R1 metrics: D=108752.223 s/870017.784 mm/8.000000 mm/s, T=25959.038 s/3893855.772 mm/150.000000 mm/s, W=260509.160 s, xy_reach=1499.999/1500.000 mm (100.000%), violations=0
+2026-11-12 23:33:13,096 | INFO | R2 metrics: D=109079.140 s/872633.122 mm/8.000000 mm/s, T=21234.909 s/3185236.258 mm/149.999999 mm/s, W=264906.373 s, xy_reach=1499.999/1500.000 mm (100.000%), violations=0
+2026-11-12 23:33:13,100 | INFO | R3 metrics: D=108915.683 s/871325.462 mm/8.000000 mm/s, T=21279.429 s/3191914.287 mm/149.999999 mm/s, W=265025.310 s, xy_reach=1499.999/1500.000 mm (100.000%), violations=0
+2026-11-12 23:46:51,918 | INFO | Collision scan: 5726348 samples, 0 events
+2026-11-12 23:46:51,919 | INFO | Arm Envelope worst case: margin=407.235271 mm, centerline=657.235271 mm, required=250.000000 mm, pair=R2-R3, time=391471.253065 s
+2026-11-12 23:52:25,714 | INFO | Built deposited geometry for 350 layers
+2026-11-12 23:52:25,719 | INFO | Evaluating 350 layers (indices 0 to 349)
+2026-11-12 23:54:15,792 | INFO | Shape metrics: coverage=0.999994, underfill=0.000006, overfill=0.000001, IoU=0.999994, failed_layers=0/350, layer_volume=31086145.215 mm3, mesh_volume=31085916.271 mm3, discrepancy=0.000007
+2026-11-12 23:54:15,793 | INFO | Validation findings: 0 failure reasons, 0 violations, 0 warnings
+2026-11-12 23:54:16,152 | INFO | Validation completed with status PASS

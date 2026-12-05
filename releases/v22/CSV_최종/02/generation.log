@@ -1,0 +1,12 @@
+Geometry layer 1/8: medial, length=1948.4mm IoU=98.11794% elapsed=15.87s
+Geometry layer 8/8: tracked_trim, length=1948.4mm IoU=98.11794% elapsed=23.04s
+Schedule layer 1: bundles=10 makespan=407.66s generation=23.14s
+Schedule layer 8: bundles=10 makespan=3256.32s generation=23.37s
+V22 layer 1: makespan=257.16s planner_samples=2617 generation=23.44s
+V22 layer 8: makespan=2007.07s planner_samples=20929 generation=23.98s
+Schedule layer 1: bundles=23 makespan=540.82s generation=24.04s
+Schedule layer 8: bundles=23 makespan=4316.56s generation=24.31s
+Schedule layer 1: bundles=10 makespan=407.66s generation=24.34s
+Schedule layer 8: bundles=10 makespan=3256.32s generation=24.53s
+CSV READY: generation=24.675s makespan=2014.157s strategy=continuous_grid_192
+Run official Validator separately; generation does not imply PASS.

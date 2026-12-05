@@ -1,0 +1,32 @@
+Geometry layer 1/50: contours_1.0_medial_patch, length=12950.2mm IoU=98.18178% elapsed=15.22s
+Geometry layer 11/50: tracked_trim, length=12949.8mm IoU=98.16768% elapsed=20.36s
+Geometry layer 21/50: contours_1.0_medial_patch, length=5536.1mm IoU=98.10619% elapsed=27.36s
+Geometry layer 31/50: tracked_trim, length=5655.7mm IoU=99.76802% elapsed=30.10s
+Geometry layer 41/50: tracked_trim, length=5654.8mm IoU=99.71634% elapsed=33.49s
+Geometry layer 50/50: tracked_trim, length=5653.8mm IoU=99.70033% elapsed=35.57s
+Schedule layer 1: bundles=22 makespan=1784.23s generation=35.93s
+Schedule layer 11: bundles=22 makespan=20426.34s generation=36.36s
+Schedule layer 21: bundles=20 makespan=38003.14s generation=36.90s
+Schedule layer 31: bundles=20 makespan=47128.06s generation=37.35s
+Schedule layer 41: bundles=20 makespan=56173.84s generation=37.70s
+Schedule layer 50: bundles=20 makespan=64225.89s generation=38.06s
+V22 layer 1: makespan=1687.62s planner_samples=11616 generation=38.28s
+V22 layer 11: makespan=19039.10s planner_samples=146704 generation=40.27s
+V22 layer 21: makespan=35383.96s planner_samples=274173 generation=42.25s
+V22 layer 31: makespan=43047.60s planner_samples=348663 generation=43.92s
+V22 layer 41: makespan=50706.49s planner_samples=424245 generation=45.38s
+V22 layer 50: makespan=57596.30s planner_samples=492024 generation=47.00s
+Schedule layer 1: bundles=43 makespan=1968.68s generation=47.08s
+Schedule layer 11: bundles=43 makespan=21617.64s generation=47.71s
+Schedule layer 21: bundles=24 makespan=40144.22s generation=48.32s
+Schedule layer 31: bundles=24 makespan=49627.66s generation=48.67s
+Schedule layer 41: bundles=24 makespan=58996.04s generation=49.03s
+Schedule layer 50: bundles=24 makespan=67350.99s generation=49.37s
+Schedule layer 1: bundles=14 makespan=1841.31s generation=49.43s
+Schedule layer 11: bundles=14 makespan=20815.35s generation=50.08s
+Schedule layer 21: bundles=12 makespan=38787.91s generation=50.50s
+Schedule layer 31: bundles=12 makespan=48206.00s generation=50.85s
+Schedule layer 41: bundles=12 makespan=57600.10s generation=51.20s
+Schedule layer 50: bundles=12 makespan=66034.12s generation=51.52s
+CSV READY: generation=52.819s makespan=57602.862s strategy=continuous_grid_192
+Run official Validator separately; generation does not imply PASS.

@@ -1,0 +1,8 @@
+Layer 1/50: paths=28 IoU=99.90344% elapsed=7.70s
+Layer 11/50: paths=28 IoU=99.90342% elapsed=11.11s
+Layer 21/50: paths=24 IoU=99.99806% elapsed=14.78s
+Layer 31/50: paths=24 IoU=99.99854% elapsed=17.32s
+Layer 41/50: paths=24 IoU=99.99854% elapsed=20.13s
+Layer 50/50: paths=24 IoU=99.99805% elapsed=22.39s
+CSV READY: generation=34.646s; makespan=92840.821s
+Run official Validator separately. Generation does not imply PASS.

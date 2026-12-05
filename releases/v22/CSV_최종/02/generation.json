@@ -1,0 +1,353 @@
+{
+  "generator": "heuristic_v22",
+  "generation_s": 24.67476440000064,
+  "geometry_s": 23.049191599999176,
+  "budget_s": 300.0,
+  "selected_schedule": "continuous_grid_192",
+  "schedule_candidates": [
+    {
+      "mode": "v21_serial",
+      "makespan_s": 2278.3244376852376
+    },
+    {
+      "mode": "v21_grid_192",
+      "makespan_s": 3256.3194730242208
+    },
+    {
+      "mode": "continuous_grid_192",
+      "makespan_s": 2014.1571858846637,
+      "planner_seconds": 0.6145053999989614
+    },
+    {
+      "mode": "v21_grid_96",
+      "makespan_s": 4316.55865086977
+    },
+    {
+      "mode": "v21_grid_384",
+      "makespan_s": 3256.3194730242208
+    }
+  ],
+  "continuous_planner_note": null,
+  "geometry_policy": "Unmodified V21 geometry generator; new assignments/travel/waits only",
+  "internal_quality_floor": 0.981,
+  "config_sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180",
+  "stl_sha256": "1262d0f4ca60a7b0920afc80e9ca77a88f45c356d96b120e4df05787e3582962",
+  "python": "3.11.2 (tags/v3.11.2:878ead1, Feb  7 2023, 16:38:35) [MSC v.1934 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.4.6",
+  "shapely": "2.1.2",
+  "scipy": "1.17.1",
+  "layers": [
+    {
+      "layer": 0,
+      "z_mm": 1.0,
+      "area_mm2": 15875.466045375018,
+      "cache_hit": false,
+      "coverage": 0.9824010182462362,
+      "overfill": 0.001245138268121726,
+      "iou": 0.9811793945178464,
+      "strategy": "medial",
+      "deposition_length_mm": 1948.3620313787442,
+      "candidate_count": 1,
+      "thin_section": true,
+      "base_deposition_length_mm": 1981.862032501615,
+      "trim_distance_mm": 16.75,
+      "trim_attempts": 7
+    },
+    {
+      "layer": 1,
+      "z_mm": 3.0,
+      "area_mm2": 15875.468292140167,
+      "cache_hit": false,
+      "coverage": 0.9824010781827682,
+      "overfill": 0.0012450435847401453,
+      "iou": 0.9811794287724693,
+      "strategy": "tracked_trim",
+      "deposition_length_mm": 1948.362056787327,
+      "candidate_count": 1,
+      "thin_section": null,
+      "trim_distance_mm": 16.75
+    },
+    {
+      "layer": 2,
+      "z_mm": 5.0,
+      "area_mm2": 15875.469732520123,
+      "cache_hit": false,
+      "coverage": 0.9824008595621091,
+      "overfill": 0.0012450193303242246,
+      "iou": 0.9811794666597563,
+      "strategy": "tracked_trim",
+      "deposition_length_mm": 1948.3620663915176,
+      "candidate_count": 1,
+      "thin_section": null,
+      "trim_distance_mm": 16.75
+    },
+    {
+      "layer": 3,
+      "z_mm": 7.0,
+      "area_mm2": 15875.472072879988,
+      "cache_hit": false,
+      "coverage": 0.9824009069605989,
+      "overfill": 0.0012449491627616216,
+      "iou": 0.981179383908899,
+      "strategy": "tracked_trim",
+      "deposition_length_mm": 1948.3621202235677,
+      "candidate_count": 1,
+      "thin_section": null,
+      "trim_distance_mm": 16.75
+    },
+    {
+      "layer": 4,
+      "z_mm": 9.0,
+      "area_mm2": 15875.471361479664,
+      "cache_hit": false,
+      "coverage": 0.9824009972861123,
+      "overfill": 0.0012449697178705907,
+      "iou": 0.9811793547332124,
+      "strategy": "tracked_trim",
+      "deposition_length_mm": 1948.3621880139012,
+      "candidate_count": 1,
+      "thin_section": null,
+      "trim_distance_mm": 16.75
+    },
+    {
+      "layer": 5,
+      "z_mm": 11.0,
+      "area_mm2": 15875.474096410004,
+      "cache_hit": false,
+      "coverage": 0.9824007406879446,
+      "overfill": 0.0012449148643306968,
+      "iou": 0.9811793063416039,
+      "strategy": "tracked_trim",
+      "deposition_length_mm": 1948.362211762331,
+      "candidate_count": 1,
+      "thin_section": null,
+      "trim_distance_mm": 16.75
+    },
+    {
+      "layer": 6,
+      "z_mm": 13.0,
+      "area_mm2": 15875.475680870131,
+      "cache_hit": false,
+      "coverage": 0.9824008774249237,
+      "overfill": 0.001244862060049531,
+      "iou": 0.9811794167626451,
+      "strategy": "tracked_trim",
+      "deposition_length_mm": 1948.3621759227688,
+      "candidate_count": 1,
+      "thin_section": null,
+      "trim_distance_mm": 16.75
+    },
+    {
+      "layer": 7,
+      "z_mm": 15.0,
+      "area_mm2": 15875.477219169805,
+      "cache_hit": false,
+      "coverage": 0.9824007454608962,
+      "overfill": 0.0012448102225410531,
+      "iou": 0.9811793632187996,
+      "strategy": "tracked_trim",
+      "deposition_length_mm": 1948.3622400340837,
+      "candidate_count": 1,
+      "thin_section": null,
+      "trim_distance_mm": 16.75
+    }
+  ],
+  "planned_makespan_s": 2014.1571858846637,
+  "deposition_edges": 13416,
+  "deposition_length_mm": 15586.897090514245,
+  "parking_xyz_mm": [
+    [
+      -600.0,
+      0.0,
+      1000.0
+    ],
+    [
+      300.0,
+      519.615234375,
+      1000.0
+    ],
+    [
+      300.0,
+      -519.615234375,
+      1000.0
+    ]
+  ],
+  "parking_fraction": 0.6,
+  "idle_parking_certificate": [
+    {
+      "active": 1,
+      "idle": 2,
+      "arm_margin_mm": 136.88616592180318,
+      "tcp_margin_mm": 186.88616592180318
+    },
+    {
+      "active": 1,
+      "idle": 3,
+      "arm_margin_mm": 111.29846023857175,
+      "tcp_margin_mm": 161.29846023857175
+    },
+    {
+      "active": 2,
+      "idle": 1,
+      "arm_margin_mm": 187.60470581054688,
+      "tcp_margin_mm": 237.60470581054688
+    },
+    {
+      "active": 2,
+      "idle": 3,
+      "arm_margin_mm": 111.29846023857175,
+      "tcp_margin_mm": 161.29846023857175
+    },
+    {
+      "active": 3,
+      "idle": 1,
+      "arm_margin_mm": 187.60470581054688,
+      "tcp_margin_mm": 237.60470581054688
+    },
+    {
+      "active": 3,
+      "idle": 2,
+      "arm_margin_mm": 136.88616592180318,
+      "tcp_margin_mm": 186.88616592180318
+    }
+  ],
+  "continuous_pair_checks": 208,
+  "continuous_samples": 20929,
+  "layers_schedule": [
+    {
+      "layer": 0,
+      "start_s": 7.1740303429015455,
+      "end_s": 257.1589560358718,
+      "offsets_s": [
+        0.0,
+        192.71144644,
+        110.21379183
+      ],
+      "durations_s": [
+        137.7672397838786,
+        57.27347925297026,
+        82.49565461427946
+      ]
+    },
+    {
+      "layer": 1,
+      "start_s": 257.1609560358718,
+      "end_s": 507.1459144760058,
+      "offsets_s": [
+        0.0,
+        192.71144644,
+        110.21379183
+      ],
+      "durations_s": [
+        137.76726494121766,
+        57.27351200013404,
+        82.49568299369402
+      ]
+    },
+    {
+      "layer": 2,
+      "start_s": 507.14791447600584,
+      "end_s": 757.132873187445,
+      "offsets_s": [
+        0.0,
+        192.71144644,
+        110.21379183
+      ],
+      "durations_s": [
+        137.76726744416302,
+        57.27351227143929,
+        82.49568063046846
+      ]
+    },
+    {
+      "layer": 3,
+      "start_s": 757.1348731874451,
+      "end_s": 1007.1198364241826,
+      "offsets_s": [
+        0.0,
+        192.71144644,
+        110.21379183
+      ],
+      "durations_s": [
+        137.76727060840784,
+        57.27351679673751,
+        82.49568096556315
+      ]
+    },
+    {
+      "layer": 4,
+      "start_s": 1007.1218364241827,
+      "end_s": 1257.1068043182506,
+      "offsets_s": [
+        0.0,
+        192.71144644,
+        110.21379183
+      ],
+      "durations_s": [
+        137.76727323059677,
+        57.273521454067904,
+        82.49568161280918
+      ]
+    },
+    {
+      "layer": 5,
+      "start_s": 1257.1088043182506,
+      "end_s": 1507.093773815061,
+      "offsets_s": [
+        0.0,
+        192.71144644,
+        110.21379183
+      ],
+      "durations_s": [
+        137.76727678124718,
+        57.2735230568105,
+        82.49568048922194
+      ]
+    },
+    {
+      "layer": 6,
+      "start_s": 1507.095773815061,
+      "end_s": 1757.0807430382179,
+      "offsets_s": [
+        0.0,
+        192.71144644,
+        110.21379183
+      ],
+      "durations_s": [
+        137.7672748823534,
+        57.273522783156935,
+        82.49567775375492
+      ]
+    },
+    {
+      "layer": 7,
+      "start_s": 1757.0827430382178,
+      "end_s": 2007.0677164863534,
+      "offsets_s": [
+        0.0,
+        192.71144644,
+        110.21379183
+      ],
+      "durations_s": [
+        137.7672760386301,
+        57.273527008135716,
+        82.49568050505864
+      ]
+    }
+  ],
+  "planner_seconds": 0.6145053999989614,
+  "preserves_input_deposition_edges": true,
+  "makespan_s": 2014.1571858846637,
+  "deposition_s": {
+    "1": 991.481158281285,
+    "2": 383.30408768342375,
+    "3": 573.576890349572
+  },
+  "travel_s": {
+    "1": 124.91848513539325,
+    "2": 89.14552668124014,
+    "3": 100.65002895648969
+  },
+  "emitted_deposition_edges": 13416
+}

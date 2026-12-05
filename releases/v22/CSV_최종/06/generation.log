@@ -1,0 +1,32 @@
+Geometry layer 1/51: contours_1.0, length=2912.0mm IoU=98.11969% elapsed=7.37s
+Geometry layer 11/51: tracked_trim, length=533.0mm IoU=98.13401% elapsed=7.58s
+Geometry layer 21/51: tracked_trim, length=533.0mm IoU=98.13401% elapsed=7.66s
+Geometry layer 31/51: tracked_trim, length=533.0mm IoU=98.13401% elapsed=7.74s
+Geometry layer 41/51: tracked_trim, length=533.0mm IoU=98.13401% elapsed=7.84s
+Geometry layer 51/51: tracked_trim, length=533.0mm IoU=98.13401% elapsed=7.92s
+Schedule layer 1: bundles=6 makespan=475.28s generation=7.95s
+Schedule layer 11: bundles=5 makespan=4025.37s generation=7.96s
+Schedule layer 21: bundles=5 makespan=5595.97s generation=7.97s
+Schedule layer 31: bundles=5 makespan=7157.11s generation=7.98s
+Schedule layer 41: bundles=5 makespan=8708.88s generation=7.98s
+Schedule layer 51: bundles=5 makespan=10251.39s generation=7.99s
+V22 layer 1: makespan=394.46s planner_samples=2688 generation=8.04s
+V22 layer 11: makespan=3155.95s planner_samples=28220 generation=8.43s
+V22 layer 21: makespan=4045.00s planner_samples=42960 generation=8.74s
+V22 layer 31: makespan=4934.05s planner_samples=57700 generation=9.06s
+V22 layer 41: makespan=5823.10s planner_samples=72440 generation=9.39s
+V22 layer 51: makespan=6712.15s planner_samples=87180 generation=9.73s
+Schedule layer 1: bundles=6 makespan=475.28s generation=9.74s
+Schedule layer 11: bundles=5 makespan=4025.37s generation=9.75s
+Schedule layer 21: bundles=5 makespan=5595.97s generation=9.76s
+Schedule layer 31: bundles=5 makespan=7157.11s generation=9.76s
+Schedule layer 41: bundles=5 makespan=8708.88s generation=9.77s
+Schedule layer 51: bundles=5 makespan=10251.39s generation=9.78s
+Schedule layer 1: bundles=6 makespan=475.28s generation=9.78s
+Schedule layer 11: bundles=5 makespan=4025.37s generation=9.80s
+Schedule layer 21: bundles=5 makespan=5595.97s generation=9.81s
+Schedule layer 31: bundles=5 makespan=7157.11s generation=9.82s
+Schedule layer 41: bundles=5 makespan=8708.88s generation=9.82s
+Schedule layer 51: bundles=5 makespan=10251.39s generation=9.83s
+CSV READY: generation=9.847s makespan=5557.010s strategy=v21_serial
+Run official Validator separately; generation does not imply PASS.

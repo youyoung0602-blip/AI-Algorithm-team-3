@@ -1,0 +1,23 @@
+{
+  "official_source_url": "https://github.com/Ha-An/WAAM_Validator",
+  "official_zip_sha256": "95b0435907b4ee6b6e7bbdf5e984be9b23409108ce5aa30f8d8dfe30a4b9748f",
+  "files_sha256": {
+    "heuristic_v18.py": "8279c4279ded966acbacd5f8cc73bac17ad0d6a8b10c0e425fdc7b7cf9b0999d",
+    "run_validation.py": "4b9e0d1be3d4bc59ad1e0566dbd769cad2f0985495b2b63b4b8021fc1ef5faa3",
+    "test_heuristic.py": "8bf739c78d0adbdf5ce11fc19def1a67590f1f62ba869eab2db2ee7fbc9e75b8",
+    "README.md": "e9d3fe8d26e8292d480dfa9810a07e201975c868e73f3ed3a1ff19b72874d1b4",
+    "Colab_v18.ipynb": "d9ca0158212547856cad9c032cee7ac63d831da7e06e9aa48cafd97ed72ace30",
+    "summarize_results.py": "789c557ab79561200083480c0c06908147349d7132f961ab0df23f022cab0af9",
+    "VALIDATION_REPORT.md": "4904f40553b4077b19066b97e7d0d5738580546ed4743cbc1df8ab104f408719",
+    "VALIDATION_TABLE.json": "c15122e179f90d0bd7ac59534648c729663ef726717bd6bda7ea03b943b66a99"
+  },
+  "local_library_versions": {
+    "numpy": "2.4.6",
+    "shapely": "2.1.2",
+    "trimesh": "5.1.0",
+    "PyYAML": "6.0.3",
+    "pydantic": "2.13.5",
+    "polars": "1.44.2",
+    "typer": "0.27.2"
+  }
+}

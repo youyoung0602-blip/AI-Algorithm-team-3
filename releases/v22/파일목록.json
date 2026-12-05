@@ -1,0 +1,947 @@
+[
+  {
+    "path": "CSV_최종/01/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "CSV_최종/01/generation.json",
+    "bytes": 7381,
+    "sha256": "782d69aa6a23bc5c772a0814c97a4dcf7f890682fe987c12a5a16cfd1dc380b8"
+  },
+  {
+    "path": "CSV_최종/01/generation.log",
+    "bytes": 831,
+    "sha256": "e10ccde8a71d15391c2af1996b6c19118a1a3d8e2b1f755aa59c7af54397f26e"
+  },
+  {
+    "path": "CSV_최종/01/output/2026-12-01_185015/collision_events.csv",
+    "bytes": 243,
+    "sha256": "b9577baf7f5a4e8d77634dad5104cf656efd2b272e52aa3435a02033ac2858e6"
+  },
+  {
+    "path": "CSV_최종/01/output/2026-12-01_185015/layer_metrics.csv",
+    "bytes": 1306,
+    "sha256": "041930ea5e33bf304c76f7f326a3e6f8fd5b0bb988f639a6baa99f264d6d9f5f"
+  },
+  {
+    "path": "CSV_최종/01/output/2026-12-01_185015/robot_metrics.csv",
+    "bytes": 990,
+    "sha256": "2b873c65c1c81527bd4ca7024838030ed5d1278f85a2c7fa94f03268c8654c02"
+  },
+  {
+    "path": "CSV_최종/01/output/2026-12-01_185015/run.log",
+    "bytes": 1758,
+    "sha256": "abbca09640f7b0aa764e412f84c2b5e3b7589ce942d57d10cc6ce9f881e03505"
+  },
+  {
+    "path": "CSV_최종/01/output/2026-12-01_185015/summary.json",
+    "bytes": 3781,
+    "sha256": "d5d8e805cd4a71f2b9c450e0e9e5bc123fd96cf0b10eb6eb38d8102e2195a710"
+  },
+  {
+    "path": "CSV_최종/01/output/2026-12-01_185015/validation_inputs.json",
+    "bytes": 3152,
+    "sha256": "cb32ee62e3c70743d182b442c80737c156c89ee41e1812a85eaaa260fd711158"
+  },
+  {
+    "path": "CSV_최종/01/output/2026-12-01_185015/validation_report.md",
+    "bytes": 2403,
+    "sha256": "a20d8b09c041d5fd44194ed14789eeb99473266a690e9fa12c4759be8ca2c09e"
+  },
+  {
+    "path": "CSV_최종/01/target.stl",
+    "bytes": 66084,
+    "sha256": "c82bfb68b3ee385230db769eab62236205de560ed85abe3ddf3a09d910e4e146"
+  },
+  {
+    "path": "CSV_최종/01/trajectory.csv",
+    "bytes": 243901,
+    "sha256": "6e75d68485c6b5d602fbdb3fb0f19ebd35d9428c328e86d3c69812a3e97f6a85"
+  },
+  {
+    "path": "CSV_최종/01/validator.log",
+    "bytes": 4538,
+    "sha256": "8222d04b79dc81d3afe911154c60e0e2772dcf00d7f534e6f59727d9532513ce"
+  },
+  {
+    "path": "CSV_최종/02/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "CSV_최종/02/generation.json",
+    "bytes": 8869,
+    "sha256": "171bb8f751bc0b8640b3049fcec1c8a91e9920a9e19d276383b3beef168a4691"
+  },
+  {
+    "path": "CSV_최종/02/generation.log",
+    "bytes": 836,
+    "sha256": "a2d0cceac23b0f16ba43ecfc51d5b8dc9b7a0d455fb92badc7d869aa11f2ed79"
+  },
+  {
+    "path": "CSV_최종/02/output/2026-12-01_185058/collision_events.csv",
+    "bytes": 243,
+    "sha256": "b9577baf7f5a4e8d77634dad5104cf656efd2b272e52aa3435a02033ac2858e6"
+  },
+  {
+    "path": "CSV_최종/02/output/2026-12-01_185058/layer_metrics.csv",
+    "bytes": 1741,
+    "sha256": "1d5383206a549c3b0cb058f94edee090ebac4e09a9a37973e31f8e82612a70ba"
+  },
+  {
+    "path": "CSV_최종/02/output/2026-12-01_185058/robot_metrics.csv",
+    "bytes": 993,
+    "sha256": "483869292774602975d8b73a1cab5a4dcf2aa519238eac8aa892b414da14ea73"
+  },
+  {
+    "path": "CSV_최종/02/output/2026-12-01_185058/run.log",
+    "bytes": 1762,
+    "sha256": "65e0c5d0a1f2adc9e7939c19b64def247aea2d2ec4f50c5a41a7a903ef8b85a2"
+  },
+  {
+    "path": "CSV_최종/02/output/2026-12-01_185058/summary.json",
+    "bytes": 3810,
+    "sha256": "061040b6cefa3b2facd69c4af4a989692f39601c0b1c080b74fe2e6d8b664424"
+  },
+  {
+    "path": "CSV_최종/02/output/2026-12-01_185058/validation_inputs.json",
+    "bytes": 3153,
+    "sha256": "dd6f1768f24548ecf1ac2fd32324537bcdfdd57840f7c61226870d797b36f654"
+  },
+  {
+    "path": "CSV_최종/02/output/2026-12-01_185058/validation_report.md",
+    "bytes": 2407,
+    "sha256": "f2a43a3d683eeae15ce4ccc4d265692a00f2d4622d552f881574901c418698e8"
+  },
+  {
+    "path": "CSV_최종/02/target.stl",
+    "bytes": 224884,
+    "sha256": "1262d0f4ca60a7b0920afc80e9ca77a88f45c356d96b120e4df05787e3582962"
+  },
+  {
+    "path": "CSV_최종/02/trajectory.csv",
+    "bytes": 852142,
+    "sha256": "6e8a3e935622599493bed7ca68947c797c8640915311f3002563428a3d89ac2c"
+  },
+  {
+    "path": "CSV_최종/02/validator.log",
+    "bytes": 4987,
+    "sha256": "ebc21f62dacb5a76db1b1388991d7d9af5f4957223d56562950f3f938a50f5cd"
+  },
+  {
+    "path": "CSV_최종/03/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "CSV_최종/03/generation.json",
+    "bytes": 5061,
+    "sha256": "4ae90fa038fc463097f6e067b2e2100e9b4f7b970b998a76ee103c7e613d2444"
+  },
+  {
+    "path": "CSV_최종/03/generation.log",
+    "bytes": 823,
+    "sha256": "7e8fa63aea69478df1dddb3a410f5d78a34fcfb639aa1598eb371479dd71bcac"
+  },
+  {
+    "path": "CSV_최종/03/output/2026-12-01_185142/collision_events.csv",
+    "bytes": 243,
+    "sha256": "b9577baf7f5a4e8d77634dad5104cf656efd2b272e52aa3435a02033ac2858e6"
+  },
+  {
+    "path": "CSV_최종/03/output/2026-12-01_185142/layer_metrics.csv",
+    "bytes": 1350,
+    "sha256": "f14d39e9a51d2d426bd13c73dd2163de638f8c92342e1bec828f6fb5d6db6656"
+  },
+  {
+    "path": "CSV_최종/03/output/2026-12-01_185142/robot_metrics.csv",
+    "bytes": 977,
+    "sha256": "63ecfccd581fa398d889c683b86df1b4b78940170adb636f745c0982f2af1721"
+  },
+  {
+    "path": "CSV_최종/03/output/2026-12-01_185142/run.log",
+    "bytes": 1757,
+    "sha256": "bbea0d09ccfada23ba4a0d1e2e2257cbfb0a621b17ae41a09e5200fcd522b7d0"
+  },
+  {
+    "path": "CSV_최종/03/output/2026-12-01_185142/summary.json",
+    "bytes": 3755,
+    "sha256": "7cdf8fc10f8b4884ad3dd8b30d8c4ad13d88d6492dc1382e278f1b087b33e034"
+  },
+  {
+    "path": "CSV_최종/03/output/2026-12-01_185142/validation_inputs.json",
+    "bytes": 3152,
+    "sha256": "b4d46fbe10c12b23695669648e984da6a1a56ba379340b838c07c9d09d4c986e"
+  },
+  {
+    "path": "CSV_최종/03/output/2026-12-01_185142/validation_report.md",
+    "bytes": 2402,
+    "sha256": "dde53b622abc43695422d0ba620bb036814bb639d4d9240a65a12950efdebd0a"
+  },
+  {
+    "path": "CSV_최종/03/target.stl",
+    "bytes": 46484,
+    "sha256": "f5d5dcd1b9126f4a9b104f7913487ab47dc5304b9337a19d0bac284c02326769"
+  },
+  {
+    "path": "CSV_최종/03/trajectory.csv",
+    "bytes": 560547,
+    "sha256": "d90a29d92811b9e0de8debdc82c32048bfd0056d98aab5887040e06ebf262561"
+  },
+  {
+    "path": "CSV_최종/03/validator.log",
+    "bytes": 4613,
+    "sha256": "419d3fb3a2271e808fec4d3b4e4b5b5822ed55ccc4b2a0475a90b1f053c89b58"
+  },
+  {
+    "path": "CSV_최종/04/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "CSV_최종/04/generation.json",
+    "bytes": 39514,
+    "sha256": "0c076f7aec8abf633512ebb0d97e289e74b3916a522856a290bc090f935dfa75"
+  },
+  {
+    "path": "CSV_최종/04/generation.log",
+    "bytes": 2332,
+    "sha256": "5bdcaf191f809e92934ae8ff11f243859e70bdfff4767a8b9358464b6d6b0a4f"
+  },
+  {
+    "path": "CSV_최종/04/output/2026-12-01_185259/collision_events.csv",
+    "bytes": 243,
+    "sha256": "b9577baf7f5a4e8d77634dad5104cf656efd2b272e52aa3435a02033ac2858e6"
+  },
+  {
+    "path": "CSV_최종/04/output/2026-12-01_185259/layer_metrics.csv",
+    "bytes": 10006,
+    "sha256": "592758239c5a4ba5dbfe7209515ae655ee5be298750a5c6977b7dfbf9c47722f"
+  },
+  {
+    "path": "CSV_최종/04/output/2026-12-01_185259/robot_metrics.csv",
+    "bytes": 991,
+    "sha256": "9217b44a71baf5029eff9cec8bd73acb2b3998d6417f9737f15c1ab20803551b"
+  },
+  {
+    "path": "CSV_최종/04/output/2026-12-01_185259/run.log",
+    "bytes": 1797,
+    "sha256": "aed4f156969c11522ab2024a1c458c096565d97bd3164e879ab4b5df64ae75af"
+  },
+  {
+    "path": "CSV_최종/04/output/2026-12-01_185259/summary.json",
+    "bytes": 3821,
+    "sha256": "a4dd6e1896d0538d19956543fa7de4ea08a34362c0dd3f2a507d8e4d51fd4f1d"
+  },
+  {
+    "path": "CSV_최종/04/output/2026-12-01_185259/validation_inputs.json",
+    "bytes": 3154,
+    "sha256": "8122dae87a110df4b34a38eba41af196551c1dd3119feaa97df114682c23d567"
+  },
+  {
+    "path": "CSV_최종/04/output/2026-12-01_185259/validation_report.md",
+    "bytes": 2428,
+    "sha256": "f1e3c0585d4da5ebca51db42714278104dcdb3859632b14406156503d225443b"
+  },
+  {
+    "path": "CSV_최종/04/target.stl",
+    "bytes": 120484,
+    "sha256": "dc8ec2acec88920ae367ea4dc43bca71c65e0a2e7f2b00dc6efd2eca4742e56c"
+  },
+  {
+    "path": "CSV_최종/04/trajectory.csv",
+    "bytes": 6832734,
+    "sha256": "c189d677c0df7cfaf50706e5741d3c07f4591a852bb5ca319be24a8c85d5e1fa"
+  },
+  {
+    "path": "CSV_최종/04/validator.log",
+    "bytes": 7980,
+    "sha256": "8219511750af3dfbfb1051fb1b610ee37d59c2385dedf7b47a0b12cba20fdd81"
+  },
+  {
+    "path": "CSV_최종/05/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "CSV_최종/05/generation.json",
+    "bytes": 257755,
+    "sha256": "0cf4e481cdad666806c55bb8cdc5710ff6f7814de88f43d41c94f0f79cddd54a"
+  },
+  {
+    "path": "CSV_최종/05/generation.log",
+    "bytes": 13504,
+    "sha256": "0e3fe68152d27196094cee9e5d7b4fe035f02860111ff23fedfe09f07322cbe8"
+  },
+  {
+    "path": "CSV_최종/05/output/2026-12-01_185859/collision_events.csv",
+    "bytes": 243,
+    "sha256": "b9577baf7f5a4e8d77634dad5104cf656efd2b272e52aa3435a02033ac2858e6"
+  },
+  {
+    "path": "CSV_최종/05/output/2026-12-01_185859/layer_metrics.csv",
+    "bytes": 69767,
+    "sha256": "55319571a211bc556221a4f866f6abe81f9968bab8b0cd1a70aba2f8c87bbadb"
+  },
+  {
+    "path": "CSV_최종/05/output/2026-12-01_185859/robot_metrics.csv",
+    "bytes": 994,
+    "sha256": "8356b0cde2ef50240dee58d3a1db0e003e7d41c1ceeb767ab2b7ff165ad8b729"
+  },
+  {
+    "path": "CSV_최종/05/output/2026-12-01_185859/run.log",
+    "bytes": 1806,
+    "sha256": "dc8ac3d378411cba293fb867a0e764f592185d6b7f12a2943583fe07b05e8e93"
+  },
+  {
+    "path": "CSV_최종/05/output/2026-12-01_185859/summary.json",
+    "bytes": 3838,
+    "sha256": "112401b72f9ed6f4975ef74a32728b977efa8b79333e88b6589f01d9f3b1f209"
+  },
+  {
+    "path": "CSV_최종/05/output/2026-12-01_185859/validation_inputs.json",
+    "bytes": 3156,
+    "sha256": "02ffef22b8bf722e7f0a2f3f377f74bece50c9e677838499e8399cdfe46c26d5"
+  },
+  {
+    "path": "CSV_최종/05/output/2026-12-01_185859/validation_report.md",
+    "bytes": 2443,
+    "sha256": "c7b4ae5df73ad4a5507f53ada2e8f40e025451fdf4d8742f301fadabfe36aca4"
+  },
+  {
+    "path": "CSV_최종/05/target.stl",
+    "bytes": 5414484,
+    "sha256": "c7ef0f6330b2da30cc1671f5e91471074fb1e6ca7e40027193380d6ef7ccad41"
+  },
+  {
+    "path": "CSV_최종/05/trajectory.csv",
+    "bytes": 41781271,
+    "sha256": "c162dae425278112b0f960d9e58dbbd161bb64b6c952917d70ebd38e46d11511"
+  },
+  {
+    "path": "CSV_최종/05/validator.log",
+    "bytes": 7990,
+    "sha256": "84500eb50121ff76630d5e8b7dc161368e2c5e857747e3e4017ddf3f52e86aee"
+  },
+  {
+    "path": "CSV_최종/06/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "CSV_최종/06/generation.json",
+    "bytes": 21479,
+    "sha256": "c71691877687413a1d5d2d1b65969739ace226652cfd28b252eb7169473ee55c"
+  },
+  {
+    "path": "CSV_최종/06/generation.log",
+    "bytes": 2213,
+    "sha256": "81042fb587238febcfe63d4a6c181734abccec488c421e485409eee8288861e0"
+  },
+  {
+    "path": "CSV_최종/06/output/2026-12-01_185539/collision_events.csv",
+    "bytes": 243,
+    "sha256": "b9577baf7f5a4e8d77634dad5104cf656efd2b272e52aa3435a02033ac2858e6"
+  },
+  {
+    "path": "CSV_최종/06/output/2026-12-01_185539/layer_metrics.csv",
+    "bytes": 7818,
+    "sha256": "35b7fd0f1f95d9d06eae7d7070565252433f127bba55a084d5c40ec08adb6dac"
+  },
+  {
+    "path": "CSV_최종/06/output/2026-12-01_185539/robot_metrics.csv",
+    "bytes": 741,
+    "sha256": "d5225369ab43b87796694aa6b95cdb40d587a4fd871505aa10958226e9d112ad"
+  },
+  {
+    "path": "CSV_최종/06/output/2026-12-01_185539/run.log",
+    "bytes": 1734,
+    "sha256": "e3a3ed6bc2f78fc0909efc56c1e7a57b1275d0c1a6f7138b1fd13123cfb7cc9a"
+  },
+  {
+    "path": "CSV_최종/06/output/2026-12-01_185539/summary.json",
+    "bytes": 3665,
+    "sha256": "6445421bd8d2d04b8e5fb7e24c409858e019ada616520f77a363622667524ec3"
+  },
+  {
+    "path": "CSV_최종/06/output/2026-12-01_185539/validation_inputs.json",
+    "bytes": 3150,
+    "sha256": "f738dc9bd21826450213c8998160b670aad4dce6f95e12e11d9a429298a60e98"
+  },
+  {
+    "path": "CSV_최종/06/output/2026-12-01_185539/validation_report.md",
+    "bytes": 2397,
+    "sha256": "b90d48e242ea6ed65c01c1fd85f173ce221117d4d952195cf5a7089c716a03cb"
+  },
+  {
+    "path": "CSV_최종/06/target.stl",
+    "bytes": 1084,
+    "sha256": "0b56e06778553992d12fb47031fff6dc12735d79bdcb49c39a7bb5c96eef12f1"
+  },
+  {
+    "path": "CSV_최종/06/trajectory.csv",
+    "bytes": 35118,
+    "sha256": "752057b8e28cdc51892f0021f87cd38274824ac1cfe5ea58053d95667ab6dec6"
+  },
+  {
+    "path": "CSV_최종/06/validator.log",
+    "bytes": 6894,
+    "sha256": "425d4cae9579c2e4f7c0d1c9763e189b8a94704bdb79732b6153badd425c816f"
+  },
+  {
+    "path": "README.md",
+    "bytes": 3803,
+    "sha256": "4d19a3beab7921de064ff2f0965ef48614e87047edfd6adb1a1d6de77b685ea3"
+  },
+  {
+    "path": "비교결과/DEPOSITION_AUDIT.json",
+    "bytes": 3675,
+    "sha256": "d34215b5e8d3032786fb8731ae576e077103e22682a989e8dd1e3bcbc56d00f5"
+  },
+  {
+    "path": "비교결과/RESULTS.json",
+    "bytes": 421397,
+    "sha256": "2084c79f96877f1e5276a5eb59b75058a90d3656de325616d8139143c57ecb2a"
+  },
+  {
+    "path": "비교결과/V22_REPORT.md",
+    "bytes": 5181,
+    "sha256": "1d1d7651a22c88786c8ab49af8564228cb02343399a0d1f0a8b058cbde42b923"
+  },
+  {
+    "path": "비교결과/V22_TABLE.json",
+    "bytes": 4360,
+    "sha256": "3aca61d616a65c50d7951047867f8fdbe61c6aefe0a711a7e133aa764c20ebe1"
+  },
+  {
+    "path": "실행코드/audit_deposition.py",
+    "bytes": 1516,
+    "sha256": "0fbb799321777b712b4f85fdd622e457ea8ceec2a5859604952ee0533472e685"
+  },
+  {
+    "path": "실행코드/colab_eval_5min.py",
+    "bytes": 10373,
+    "sha256": "ad8a931e559fc1f6473051037f3e9881cd49d8e1df2e56b1b45f9b4ae37d47e5"
+  },
+  {
+    "path": "실행코드/Colab_v22_5min.ipynb",
+    "bytes": 22570,
+    "sha256": "9cf20e4b04801e92c356c001aae31a232472988290a610882879ba3c664b8103"
+  },
+  {
+    "path": "실행코드/geometry_v18.py",
+    "bytes": 11689,
+    "sha256": "8279c4279ded966acbacd5f8cc73bac17ad0d6a8b10c0e425fdc7b7cf9b0999d"
+  },
+  {
+    "path": "실행코드/geometry_v21.py",
+    "bytes": 13315,
+    "sha256": "801247466bfe5c8744ea3a2c4894ca4198d90381ce47144ae3dffa3fe57398e9"
+  },
+  {
+    "path": "실행코드/heuristic_v22.py",
+    "bytes": 4097,
+    "sha256": "5f47069815f82b3f6d183d88109c2da263881daf3f7121815d31d4a5a068e2a7"
+  },
+  {
+    "path": "실행코드/path_reduction.py",
+    "bytes": 930,
+    "sha256": "210e36d146f9c08e6e255caa3d68b372e83d1bc165e9282aa53f85cd52f93492"
+  },
+  {
+    "path": "실행코드/README.md",
+    "bytes": 3803,
+    "sha256": "4d19a3beab7921de064ff2f0965ef48614e87047edfd6adb1a1d6de77b685ea3"
+  },
+  {
+    "path": "실행코드/requirements_extra.txt",
+    "bytes": 14,
+    "sha256": "15ee294d050964d7ba835bcefde31d3dbda5add021f5930c760b4aa0cc7d6c0c"
+  },
+  {
+    "path": "실행코드/run_validation.py",
+    "bytes": 2899,
+    "sha256": "e722732c8181eadb7747d7626028a68e27371f4b4f8a8c737f5f4524aeb93315"
+  },
+  {
+    "path": "실행코드/scheduler_v20.py",
+    "bytes": 12454,
+    "sha256": "989685e4d8539afb0ff3d77d98f14b45b7e810621b03bf74939de53b015f8110"
+  },
+  {
+    "path": "실행코드/scheduler_v22.py",
+    "bytes": 15206,
+    "sha256": "fdee18411726e3b739c445c689d28b8efc5f6fc402471e6c6d8b815738d60a76"
+  },
+  {
+    "path": "실행코드/test_v22.py",
+    "bytes": 2342,
+    "sha256": "ac1747c84a9da945e561db93bbb709c004dce92f4d40f06db4a42f49b9958778"
+  },
+  {
+    "path": "실행코드/validate_official.py",
+    "bytes": 716,
+    "sha256": "d344e21036214c16a26d6727307ed3a4848e96bc3c58eef612c7c54868bd9151"
+  },
+  {
+    "path": "실행코드/WAAM_heuristic_v22_package.zip",
+    "bytes": 6296270,
+    "sha256": "a2ad6303731683b9e3af5e313e1f15d93d93f2ea6e44453615507d1b61810add"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/.gitattributes",
+    "bytes": 86,
+    "sha256": "ac63dd308e95081bf5313ce2126ddaa2f9755c4cec64b46cd0a63110a878bd77"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/.github/workflows/ci.yml",
+    "bytes": 696,
+    "sha256": "9b11e154eb2ad35938571bd1536a489ad44c68980e7f67a9f9db5fcca54430bc"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/.gitignore",
+    "bytes": 144,
+    "sha256": "b25819da2e19e4623142619c4a7b1af073f91784300ec2ffb91b44893ac191e9"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/assets/public-test-models.png",
+    "bytes": 457917,
+    "sha256": "a1fff8caab37a40e8706e00ee776562387d9906639c6c97e70d5a17f4b4bc1dd"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/assets/ui-input-ready.png",
+    "bytes": 174623,
+    "sha256": "7b41a1ebd46f626129bb6a3506a07dadaf29ce65620eef7f7e04233fd41b72bc"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/assets/ui-schedule-gantt.png",
+    "bytes": 105345,
+    "sha256": "65031eaf097630367150e9a55323d5de244035322a87f2f607bad3f6dc4a736c"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/assets/ui-trajectory-statistics.png",
+    "bytes": 173883,
+    "sha256": "df140700dc0f7933092b4145c885f3d5b414c7dc15cdf99c0f41ac3fe14c09b8"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/assets/ui-validation-pass.png",
+    "bytes": 268162,
+    "sha256": "9220fa7f26826008ea426173f25f5cf6c3e03d24c3ee9c32c704bce6e1d05b5f"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/assets/ui-validation-result.png",
+    "bytes": 302989,
+    "sha256": "a8934e918ac1d6f30d3d4bf7890e5655a1af7d5e70d1c54326aa0d90742c05f3"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/assets/ui-workspace-preview.png",
+    "bytes": 189104,
+    "sha256": "a8b1d5d71ad9352a349ce6ec110ddc3182eab32fa1547a629266f0e59d8dd194"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/assets/waam-validator-replay.gif",
+    "bytes": 1833731,
+    "sha256": "812e76549337b1ec76a959b32657e4a3a58616985dc8d44d18d7657c35df12b2"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/config-reference.md",
+    "bytes": 18740,
+    "sha256": "54be1333392c063511f00540aa82063cd0fa33a408cd03c43777d04474fa1c89"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/development.md",
+    "bytes": 8576,
+    "sha256": "b266c114887d437b39ed34ca2d148d7f9cf1ba71e192d48fe8e287549031f44e"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/getting-started.md",
+    "bytes": 6403,
+    "sha256": "aaff97cc6e21a718554ed6bfc6b218fba1e250816ccd00e8f0ea6c5b14774b70"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/python-api.md",
+    "bytes": 8079,
+    "sha256": "13622179d4e617c2a732c106d4e8505097552654d69c46526b410306d4501c52"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/results-reference.md",
+    "bytes": 8892,
+    "sha256": "767da610799a7a774775b8e337ccc994e90983c67a86023244df9e27b78cf09d"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/ui-guide.md",
+    "bytes": 15338,
+    "sha256": "964262f81c4f3a54550917cc715838a4c18fd6244fdef580d2efc0ddbbaf4fd2"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/validation-method.md",
+    "bytes": 12444,
+    "sha256": "62813ab9555149289e6a883360d1795ef7272cc167d1616befab453c7fb48aaf"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/versioning.md",
+    "bytes": 3481,
+    "sha256": "b997caeccd9592f8c5fa0bfa98b7fcf264fbdf56a7d154de0715f2dd1e8471c3"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/docs/WAAM_Validator_입력물_인터페이스.md",
+    "bytes": 17745,
+    "sha256": "e545c7f4e2bb7dcc3f269a7b7bcb7bf2d32c4a6dced3378534f7ec4e30a79017"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/examples/sample_job/config.yaml",
+    "bytes": 1572,
+    "sha256": "93293be7fa017df46ffd7913b4d48a54ebdc8a8b1c1eb072a2a001f4ee43165e"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/examples/sample_job/target.stl",
+    "bytes": 6684,
+    "sha256": "fc5bb5ca0ef7ecdeb8499b69f077c66d7564575e036aa903e53f62c7a66eb451"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/examples/sample_job/trajectory.csv",
+    "bytes": 247,
+    "sha256": "0a4dacd126c75009dbd3e76afe2eaa20e2d2967a721900ff7da0e411f63e70b6"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/LICENSE",
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/NOTICE",
+    "bytes": 123,
+    "sha256": "df42ae936a06764cb2aa7afdd367768c838824392753e033d4bbae189af4a90b"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/pyproject.toml",
+    "bytes": 1628,
+    "sha256": "71f8b61150a6636946e8ab14f806b0ec0b60b36fe69c517e77862144695198a1"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/README.md",
+    "bytes": 10139,
+    "sha256": "25a916bffc6cca451d1a91e7e5f6119faa46c1799e916a2d38475826be1ec020"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/requirements.lock",
+    "bytes": 1047,
+    "sha256": "fc5340b21b2bb2fce5451d3247f7a64917491b093882ea6389552129829057b8"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/scripts/generate_benchmark_jobs.py",
+    "bytes": 16924,
+    "sha256": "531b43774631681f81116c814caa880178a2080f12586bacface1609a0cc44ac"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/scripts/generate_fixtures.py",
+    "bytes": 7455,
+    "sha256": "42cbfc3e3c297f4b05a83ac39c633ce554723936827af760291c900301fcb686"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/__init__.py",
+    "bytes": 1145,
+    "sha256": "3db6a8dccb31c5b257972a4f91d65ca1e8e21a4120d45f58456baedd965a3e2d"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/_version.py",
+    "bytes": 92,
+    "sha256": "4dd42eeae652ec47372c7d1598e92a0603f39e4593f2384daf339c906313a5e3"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/cli.py",
+    "bytes": 4352,
+    "sha256": "86d9afdf536c1e2a4f708ad8c4738cbdfab16caa3fcacf4b848680bc184f28cd"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/collision/__init__.py",
+    "bytes": 395,
+    "sha256": "1614a827bd42dff907cfad55ec5ecc6b6bbc8aa9d77a182744beb94a9256d31c"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/collision/geometry2d.py",
+    "bytes": 7662,
+    "sha256": "12c71365f6a08489d7b2d72750d831c3919c97bec5b7f810dfd5ca61273b3940"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/collision/simulator.py",
+    "bytes": 16070,
+    "sha256": "cbaf42a234744882edbadc5c6a995d27c9ff3b0e143340772d78292f280b8d06"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/config/__init__.py",
+    "bytes": 136,
+    "sha256": "c4a4f918867f434c94af2329ced95b90b94a8bb1d6bce48b80318349625092bf"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/config/loader.py",
+    "bytes": 4158,
+    "sha256": "6d940505ef9f88f6083fa19a48b7f6fc596cd97c3090430553a7a131c22ede10"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/config/models.py",
+    "bytes": 5861,
+    "sha256": "3bd1fbe87615d4122275d7eac8583ade764ea00d7ab5ec10df246371beba03d8"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/constants.py",
+    "bytes": 1365,
+    "sha256": "5ed98c08dc9e93519e158d95e1a6ffa7b1f1d27ce0d265f3737baa4604d0e969"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/__init__.py",
+    "bytes": 166,
+    "sha256": "9433a01696af1bc495a03d08020930b812321ba03bc1f3063d4ef1554f42cacd"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/app.py",
+    "bytes": 103221,
+    "sha256": "5f422fcd52f1e2b04ecb501d884a4432324aa2dccad165f9d4d9eb6ee865eba9"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/assets/validator.css",
+    "bytes": 20613,
+    "sha256": "21329e212212a409d4e3b55c0284324e52b44ca8f3573a6c7cb5bf65b4ff45e7"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/data.py",
+    "bytes": 11063,
+    "sha256": "195bee063615f9664bceda4c986f9e7236b777015f61b1f0b8f66cac4767d53e"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/deposited_stl_worker.py",
+    "bytes": 4602,
+    "sha256": "ddb817ab13371ea650598dfc33419c5cfc1568462274e24392c5509e16c457e2"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/folder_picker.py",
+    "bytes": 769,
+    "sha256": "9a9c4eec5ff8f6f498304d88439f5b617ff6ced3558822d3587d41f0f081ea67"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/input_inspector.py",
+    "bytes": 11531,
+    "sha256": "787d632cad422eb0c6c617149223e317f8c4095737bcc9b2fb9dc9bc39872b75"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/preview.py",
+    "bytes": 28926,
+    "sha256": "c86f3dd10623ccc7f114c38aa05c1f55ec8e480b248428a31be9d8f6f36adbd5"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/replay_service.py",
+    "bytes": 9346,
+    "sha256": "3460f3772212f17bbe4934b8ef3ace03a36064ea335615881e3056449d8ee99d"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/replay_worker.py",
+    "bytes": 7570,
+    "sha256": "f44b609919b72f9f49dcfd4093bc2ac980001d7499875055a2d036c10dd98e95"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/runner.py",
+    "bytes": 13728,
+    "sha256": "51bd2f2a1124f5478bb6663750fbe31da4d2fe240ee8f36acb83023d4d5146b8"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/views.py",
+    "bytes": 27564,
+    "sha256": "46525b6e1172e6dd3a3ea73b062cf89f98cec142bd4f97ee99d43327f0418d76"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/dashboard/worker.py",
+    "bytes": 4486,
+    "sha256": "1e65bc58f69888ec6877205111480df58730f1ac77c48bf4dcad80c4d761957c"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/errors.py",
+    "bytes": 2276,
+    "sha256": "79072af89b27390febbf7d2d03319b96947fb796c8fc45d3c56200acc3b2f107"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/models.py",
+    "bytes": 11223,
+    "sha256": "792a3e5ace310f6a9cb406794d8819a87e3212fef358b552852e5ee3e44c13a6"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/pipeline.py",
+    "bytes": 17532,
+    "sha256": "ecab89e9b2110c9eefa211eb9a128c1cf94f81c43c2cf8c20227619bcca8275e"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/progress.py",
+    "bytes": 548,
+    "sha256": "2d5ea25cf3895364190ec699b5e9018a8161d82584df43931687657229907a99"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/provenance.py",
+    "bytes": 3914,
+    "sha256": "bb75a60398c5e2613ffb4da0f3ebe2798d197a1221975b0d4a0b7a2764b7f32b"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/reporting/__init__.py",
+    "bytes": 377,
+    "sha256": "d792fc1ece299050c0c9a73b83c82ede0bd7f16417308bbbf6f0ef4aabe0a662"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/reporting/writers.py",
+    "bytes": 18789,
+    "sha256": "b012f84fdd185cdaddccc0c396dac11f2b015ac699d571c2499ce6a424f1f82f"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/schedule/__init__.py",
+    "bytes": 122,
+    "sha256": "4c6a99e83c8ee3d4c9ba2e44720ba1032653789d06c01b61194df6812face4a4"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/schedule/metrics.py",
+    "bytes": 2342,
+    "sha256": "2ac2aec33a247b029731f01322fb04d6f511d04740565bada2103bdb665e606e"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/shape/__init__.py",
+    "bytes": 328,
+    "sha256": "16318287c70a698869f973679aea8e8d60b50ec86ae681a7849b4be9d7727558"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/shape/deposition.py",
+    "bytes": 3210,
+    "sha256": "997cfecf62bac385700d05b8e792e611d07040c96a385a77e2d67c129a6035d0"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/shape/layer_index.py",
+    "bytes": 1654,
+    "sha256": "be6b4eaae7d51c588a574401270826f23575aa3e468f8fabeed48eb1deeb577c"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/shape/mesh_components.py",
+    "bytes": 4787,
+    "sha256": "6a68f9e35db4ec3af6c2b785fd009db4d052a86b7cbb22e1d28b6c153a6a0fc2"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/shape/mesh_export.py",
+    "bytes": 1612,
+    "sha256": "fbd5bfe6f1b5a46fe25a0a336c84d369aa5c76e147bd632fd25d39c09eb7978c"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/shape/metrics.py",
+    "bytes": 6731,
+    "sha256": "95f62c54d01dc58b676b33a178190f76c9ee010eeecce29b060e53a8190a6c4d"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/shape/polygon_utils.py",
+    "bytes": 2498,
+    "sha256": "b211849f79dac4e5b1a56c7f760e22c04c2949389151f20816e19ac45aaf7175"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/shape/target.py",
+    "bytes": 10991,
+    "sha256": "180d510fcdc4422b79aba135da28cbf203f769fc87146200435e4ccf0f6661d7"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/trajectory/__init__.py",
+    "bytes": 387,
+    "sha256": "5e111d267bcac263882b34958c60b80a32432f8c45828d2424a83740396d7e3b"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/trajectory/interpolation.py",
+    "bytes": 1430,
+    "sha256": "06e1665321c049d6023137a4ca5ba7425bfdde6cbe0d83b1557b44c39eba5c6d"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/trajectory/loader.py",
+    "bytes": 6575,
+    "sha256": "a6cb6fbc0ecc57a26c37273446d0c797c9b8c56bafcd2eb14ab6ac6e90157cd3"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/trajectory/reach.py",
+    "bytes": 1694,
+    "sha256": "24a90671d13076bef67c958551051ef753d43fb8a6dd8be5dfac961fc992ef77"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/trajectory/sampling.py",
+    "bytes": 1690,
+    "sha256": "ec8e7da0415e31f5977cd05a8a3908de6490ef6609283414b0fd7b974e95dc61"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/trajectory/validator.py",
+    "bytes": 8673,
+    "sha256": "9786088a081db51c82a311b2685b0108e8cd955b5cb510912d32effac3ab87a5"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/visualization/__init__.py",
+    "bytes": 138,
+    "sha256": "5b9525d037f1243babbf94a4de703f2d38d6547180f359a213a4d20002c2c4d2"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/src/waam_validator/visualization/replay.py",
+    "bytes": 23794,
+    "sha256": "39729d7fa403340a52f6b3e6691a18489c7e7fd7fe1cf94829f1fed618342434"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/01/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/01/target.stl",
+    "bytes": 66084,
+    "sha256": "c82bfb68b3ee385230db769eab62236205de560ed85abe3ddf3a09d910e4e146"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/02/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/02/target.stl",
+    "bytes": 224884,
+    "sha256": "1262d0f4ca60a7b0920afc80e9ca77a88f45c356d96b120e4df05787e3582962"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/03/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/03/target.stl",
+    "bytes": 46484,
+    "sha256": "f5d5dcd1b9126f4a9b104f7913487ab47dc5304b9337a19d0bac284c02326769"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/04/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/04/target.stl",
+    "bytes": 120484,
+    "sha256": "dc8ec2acec88920ae367ea4dc43bca71c65e0a2e7f2b00dc6efd2eca4742e56c"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/05/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/05/target.stl",
+    "bytes": 5414484,
+    "sha256": "c7ef0f6330b2da30cc1671f5e91471074fb1e6ca7e40027193380d6ef7ccad41"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/06/config.yaml",
+    "bytes": 1767,
+    "sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180"
+  },
+  {
+    "path": "실행코드/WAAM_Validator-main/tests/06/target.stl",
+    "bytes": 1084,
+    "sha256": "0b56e06778553992d12fb47031fff6dc12735d79bdcb49c39a7bb5c96eef12f1"
+  }
+]

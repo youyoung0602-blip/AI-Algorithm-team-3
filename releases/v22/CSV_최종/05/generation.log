@@ -1,0 +1,182 @@
+Geometry layer 1/350: contours_1.0_medial_patch, length=6787.7mm IoU=98.11136% elapsed=9.81s
+Geometry layer 11/350: tracked_trim, length=6728.3mm IoU=98.59254% elapsed=12.57s
+Geometry layer 21/350: tracked_trim, length=6525.4mm IoU=98.76877% elapsed=18.16s
+Geometry layer 31/350: tracked_trim, length=6412.8mm IoU=98.25993% elapsed=20.53s
+Geometry layer 41/350: tracked_trim, length=6180.5mm IoU=98.28386% elapsed=24.56s
+Geometry layer 51/350: tracked_trim, length=6040.5mm IoU=98.83127% elapsed=29.86s
+Geometry layer 61/350: tracked_trim, length=5916.6mm IoU=98.28980% elapsed=32.13s
+Geometry layer 71/350: tracked_trim, length=5731.8mm IoU=98.51550% elapsed=38.20s
+Geometry layer 81/350: tracked_trim, length=5584.2mm IoU=99.03751% elapsed=43.76s
+Geometry layer 91/350: tracked_trim, length=5469.1mm IoU=98.31330% elapsed=45.85s
+Geometry layer 101/350: tracked_trim, length=5297.5mm IoU=98.50149% elapsed=50.98s
+Geometry layer 111/350: tracked_trim, length=5162.0mm IoU=99.06152% elapsed=57.46s
+Geometry layer 121/350: tracked_trim, length=5059.1mm IoU=98.58872% elapsed=59.75s
+Geometry layer 131/350: tracked_trim, length=4906.3mm IoU=98.85078% elapsed=65.62s
+Geometry layer 141/350: tracked_trim, length=4815.1mm IoU=98.25908% elapsed=67.98s
+Geometry layer 151/350: tracked_trim, length=4677.7mm IoU=98.57531% elapsed=73.32s
+Geometry layer 161/350: tracked_trim, length=4605.2mm IoU=98.11895% elapsed=75.29s
+Geometry layer 171/350: tracked_trim, length=4479.9mm IoU=98.67979% elapsed=78.62s
+Geometry layer 181/350: tracked_trim, length=4486.1mm IoU=98.41109% elapsed=80.47s
+Geometry layer 191/350: tracked_trim, length=4569.7mm IoU=98.16027% elapsed=81.93s
+Geometry layer 201/350: tracked_trim, length=4696.5mm IoU=98.18181% elapsed=83.29s
+Geometry layer 211/350: tracked_trim, length=4800.1mm IoU=98.94166% elapsed=87.84s
+Geometry layer 221/350: tracked_trim, length=4918.9mm IoU=98.12999% elapsed=89.34s
+Geometry layer 231/350: tracked_trim, length=5044.4mm IoU=99.08175% elapsed=94.26s
+Geometry layer 241/350: tracked_trim, length=5176.0mm IoU=98.29687% elapsed=96.19s
+Geometry layer 251/350: tracked_trim, length=5355.9mm IoU=98.17680% elapsed=97.91s
+Geometry layer 261/350: tracked_trim, length=5436.5mm IoU=98.67395% elapsed=101.45s
+Geometry layer 271/350: tracked_trim, length=5611.8mm IoU=98.32427% elapsed=103.00s
+Geometry layer 281/350: tracked_trim, length=5748.7mm IoU=98.90956% elapsed=108.11s
+Geometry layer 291/350: tracked_trim, length=5933.5mm IoU=98.62514% elapsed=109.79s
+Geometry layer 301/350: tracked_trim, length=6056.5mm IoU=99.04877% elapsed=113.87s
+Geometry layer 311/350: tracked_trim, length=6216.5mm IoU=98.32047% elapsed=115.68s
+Geometry layer 321/350: tracked_trim, length=6429.5mm IoU=98.20221% elapsed=117.29s
+Geometry layer 331/350: tracked_trim, length=6525.7mm IoU=98.61594% elapsed=120.90s
+Geometry layer 341/350: tracked_trim, length=6729.1mm IoU=98.31601% elapsed=123.00s
+Geometry layer 350/350: tracked_trim, length=6862.6mm IoU=98.90781% elapsed=128.67s
+Schedule layer 1: bundles=21 makespan=526.32s generation=129.71s
+Schedule layer 11: bundles=20 makespan=5154.20s generation=130.04s
+Schedule layer 21: bundles=18 makespan=9625.94s generation=130.33s
+Schedule layer 31: bundles=18 makespan=13923.03s generation=130.60s
+Schedule layer 41: bundles=18 makespan=18201.44s generation=130.91s
+Schedule layer 51: bundles=18 makespan=22542.68s generation=131.17s
+Schedule layer 61: bundles=18 makespan=26626.38s generation=131.39s
+Schedule layer 71: bundles=18 makespan=30534.26s generation=131.63s
+Schedule layer 81: bundles=18 makespan=34890.46s generation=131.86s
+Schedule layer 91: bundles=19 makespan=39465.84s generation=132.09s
+Schedule layer 101: bundles=21 makespan=43699.75s generation=132.35s
+Schedule layer 111: bundles=20 makespan=47894.74s generation=132.58s
+Schedule layer 121: bundles=20 makespan=52317.14s generation=132.80s
+Schedule layer 131: bundles=21 makespan=56834.80s generation=133.06s
+Schedule layer 141: bundles=19 makespan=61203.26s generation=133.30s
+Schedule layer 151: bundles=18 makespan=65517.78s generation=133.53s
+Schedule layer 161: bundles=18 makespan=69523.71s generation=133.75s
+Schedule layer 171: bundles=18 makespan=73365.21s generation=134.03s
+Schedule layer 181: bundles=18 makespan=77125.91s generation=134.47s
+Schedule layer 191: bundles=18 makespan=80890.28s generation=134.78s
+Schedule layer 201: bundles=18 makespan=84871.76s generation=135.12s
+Schedule layer 211: bundles=20 makespan=88914.04s generation=135.44s
+Schedule layer 221: bundles=21 makespan=93225.75s generation=135.84s
+Schedule layer 231: bundles=19 makespan=97561.65s generation=136.23s
+Schedule layer 241: bundles=19 makespan=101750.77s generation=136.63s
+Schedule layer 251: bundles=21 makespan=106124.65s generation=137.02s
+Schedule layer 261: bundles=19 makespan=110362.38s generation=137.42s
+Schedule layer 271: bundles=18 makespan=114356.48s generation=137.71s
+Schedule layer 281: bundles=18 makespan=117912.13s generation=137.97s
+Schedule layer 291: bundles=18 makespan=121461.23s generation=138.38s
+Schedule layer 301: bundles=18 makespan=125195.28s generation=138.90s
+Schedule layer 311: bundles=18 makespan=129107.38s generation=139.38s
+Schedule layer 321: bundles=18 makespan=133214.29s generation=139.75s
+Schedule layer 331: bundles=18 makespan=137358.52s generation=140.17s
+Schedule layer 341: bundles=20 makespan=141446.07s generation=140.48s
+Schedule layer 350: bundles=21 makespan=145811.34s generation=140.83s
+V22 layer 1: makespan=316.69s planner_samples=625 generation=140.86s
+V22 layer 11: makespan=5343.33s planner_samples=39803 generation=141.50s
+V22 layer 21: makespan=10041.31s planner_samples=76568 generation=142.06s
+V22 layer 31: makespan=14865.79s planner_samples=116225 generation=142.62s
+V22 layer 41: makespan=19584.54s planner_samples=155659 generation=143.18s
+V22 layer 51: makespan=23931.11s planner_samples=189889 generation=143.78s
+V22 layer 61: makespan=29046.70s planner_samples=234000 generation=144.41s
+V22 layer 71: makespan=33146.93s planner_samples=261695 generation=144.86s
+V22 layer 81: makespan=36777.74s planner_samples=285670 generation=145.33s
+V22 layer 91: makespan=41293.34s planner_samples=324044 generation=145.93s
+V22 layer 101: makespan=45820.77s planner_samples=357678 generation=146.45s
+V22 layer 111: makespan=50257.92s planner_samples=388364 generation=147.06s
+V22 layer 121: makespan=54795.55s planner_samples=419964 generation=147.89s
+V22 layer 131: makespan=59085.03s planner_samples=450032 generation=148.43s
+V22 layer 141: makespan=63207.40s planner_samples=477342 generation=148.89s
+V22 layer 151: makespan=67199.85s planner_samples=503932 generation=149.35s
+V22 layer 161: makespan=71234.30s planner_samples=533847 generation=149.89s
+V22 layer 171: makespan=75173.48s planner_samples=564196 generation=150.45s
+V22 layer 181: makespan=78977.43s planner_samples=590525 generation=150.90s
+V22 layer 191: makespan=81374.31s planner_samples=606416 generation=151.22s
+V22 layer 201: makespan=83689.43s planner_samples=626347 generation=151.59s
+V22 layer 211: makespan=86449.92s planner_samples=646986 generation=151.99s
+V22 layer 221: makespan=90542.99s planner_samples=676834 generation=152.46s
+V22 layer 231: makespan=93745.99s planner_samples=693531 generation=152.78s
+V22 layer 241: makespan=96307.49s planner_samples=705468 generation=153.11s
+V22 layer 251: makespan=98924.25s planner_samples=712796 generation=153.35s
+V22 layer 261: makespan=102907.70s planner_samples=736658 generation=153.88s
+V22 layer 271: makespan=106850.28s planner_samples=768314 generation=154.44s
+V22 layer 281: makespan=111194.60s planner_samples=803454 generation=155.07s
+V22 layer 291: makespan=115471.84s planner_samples=836702 generation=155.68s
+V22 layer 301: makespan=119705.68s planner_samples=869715 generation=156.41s
+V22 layer 311: makespan=124956.69s planner_samples=912963 generation=157.18s
+V22 layer 321: makespan=130363.88s planner_samples=955976 generation=157.88s
+V22 layer 331: makespan=133836.86s planner_samples=971163 generation=158.24s
+V22 layer 341: makespan=136865.99s planner_samples=977047 generation=158.42s
+V22 layer 350: makespan=139640.03s planner_samples=982636 generation=158.61s
+Schedule layer 1: bundles=39 makespan=634.82s generation=158.67s
+Schedule layer 11: bundles=37 makespan=6693.37s generation=159.03s
+Schedule layer 21: bundles=36 makespan=12100.06s generation=159.44s
+Schedule layer 31: bundles=36 makespan=17323.74s generation=159.91s
+Schedule layer 41: bundles=38 makespan=22715.27s generation=160.31s
+Schedule layer 51: bundles=39 makespan=28020.68s generation=160.69s
+Schedule layer 61: bundles=37 makespan=33106.97s generation=161.03s
+Schedule layer 71: bundles=37 makespan=38369.80s generation=161.39s
+Schedule layer 81: bundles=39 makespan=43488.96s generation=161.92s
+Schedule layer 91: bundles=35 makespan=48426.41s generation=162.43s
+Schedule layer 101: bundles=37 makespan=53701.50s generation=162.79s
+Schedule layer 111: bundles=31 makespan=58105.24s generation=163.12s
+Schedule layer 121: bundles=30 makespan=62660.31s generation=163.40s
+Schedule layer 131: bundles=29 makespan=67091.57s generation=163.68s
+Schedule layer 141: bundles=27 makespan=71306.90s generation=164.08s
+Schedule layer 151: bundles=26 makespan=75296.83s generation=164.51s
+Schedule layer 161: bundles=26 makespan=79325.26s generation=164.86s
+Schedule layer 171: bundles=26 makespan=83364.47s generation=165.14s
+Schedule layer 181: bundles=26 makespan=87565.22s generation=165.38s
+Schedule layer 191: bundles=26 makespan=91843.99s generation=165.68s
+Schedule layer 201: bundles=26 makespan=95819.14s generation=165.91s
+Schedule layer 211: bundles=28 makespan=99801.44s generation=166.21s
+Schedule layer 221: bundles=29 makespan=103935.24s generation=166.52s
+Schedule layer 231: bundles=29 makespan=108348.43s generation=166.77s
+Schedule layer 241: bundles=31 makespan=112876.22s generation=167.07s
+Schedule layer 251: bundles=36 makespan=117264.49s generation=167.40s
+Schedule layer 261: bundles=36 makespan=121859.86s generation=167.72s
+Schedule layer 271: bundles=39 makespan=126796.37s generation=168.01s
+Schedule layer 281: bundles=36 makespan=131820.26s generation=168.33s
+Schedule layer 291: bundles=37 makespan=136321.31s generation=168.71s
+Schedule layer 301: bundles=39 makespan=140915.75s generation=169.03s
+Schedule layer 311: bundles=38 makespan=145849.92s generation=169.45s
+Schedule layer 321: bundles=37 makespan=150750.21s generation=169.78s
+Schedule layer 331: bundles=36 makespan=155393.43s generation=170.12s
+Schedule layer 341: bundles=37 makespan=160102.46s generation=170.41s
+Schedule layer 350: bundles=39 makespan=164660.47s generation=170.71s
+Schedule layer 1: bundles=13 makespan=562.93s generation=170.76s
+Schedule layer 11: bundles=12 makespan=6005.85s generation=171.05s
+Schedule layer 21: bundles=10 makespan=11310.75s generation=171.28s
+Schedule layer 31: bundles=10 makespan=16510.61s generation=171.49s
+Schedule layer 41: bundles=10 makespan=21540.16s generation=171.69s
+Schedule layer 51: bundles=10 makespan=26449.49s generation=171.97s
+Schedule layer 61: bundles=10 makespan=31992.28s generation=172.17s
+Schedule layer 71: bundles=10 makespan=37231.59s generation=172.38s
+Schedule layer 81: bundles=10 makespan=41780.06s generation=172.64s
+Schedule layer 91: bundles=10 makespan=46147.67s generation=172.90s
+Schedule layer 101: bundles=10 makespan=50433.68s generation=173.19s
+Schedule layer 111: bundles=10 makespan=54643.60s generation=173.51s
+Schedule layer 121: bundles=10 makespan=58876.49s generation=173.80s
+Schedule layer 131: bundles=10 makespan=63047.59s generation=174.13s
+Schedule layer 141: bundles=10 makespan=67058.62s generation=174.45s
+Schedule layer 151: bundles=10 makespan=70895.23s generation=174.73s
+Schedule layer 161: bundles=10 makespan=74770.44s generation=175.07s
+Schedule layer 171: bundles=10 makespan=78317.20s generation=175.36s
+Schedule layer 181: bundles=10 makespan=81734.20s generation=175.67s
+Schedule layer 191: bundles=10 makespan=85146.02s generation=175.98s
+Schedule layer 201: bundles=10 makespan=88628.43s generation=176.17s
+Schedule layer 211: bundles=10 makespan=92173.63s generation=176.34s
+Schedule layer 221: bundles=10 makespan=96100.92s generation=176.54s
+Schedule layer 231: bundles=10 makespan=100301.13s generation=176.75s
+Schedule layer 241: bundles=10 makespan=104465.05s generation=177.01s
+Schedule layer 251: bundles=10 makespan=108597.22s generation=177.32s
+Schedule layer 261: bundles=10 makespan=113332.66s generation=177.50s
+Schedule layer 271: bundles=10 makespan=117849.88s generation=177.66s
+Schedule layer 281: bundles=10 makespan=122263.50s generation=177.87s
+Schedule layer 291: bundles=10 makespan=126955.36s generation=178.09s
+Schedule layer 301: bundles=10 makespan=132296.23s generation=178.31s
+Schedule layer 311: bundles=10 makespan=138486.69s generation=178.49s
+Schedule layer 321: bundles=10 makespan=144802.96s generation=178.65s
+Schedule layer 331: bundles=10 makespan=150097.60s generation=178.89s
+Schedule layer 341: bundles=12 makespan=155248.44s generation=179.09s
+Schedule layer 350: bundles=13 makespan=159857.27s generation=179.29s
+CSV READY: generation=187.354s makespan=139642.319s strategy=continuous_grid_192
+Run official Validator separately; generation does not imply PASS.

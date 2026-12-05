@@ -1,0 +1,4 @@
+Layer 1/8: paths=1 IoU=99.50242% elapsed=15.08s
+Layer 8/8: paths=1 IoU=99.50454% elapsed=27.82s
+CSV READY: generation=31.329s; makespan=4848.718s
+Run official Validator separately. Generation does not imply PASS.

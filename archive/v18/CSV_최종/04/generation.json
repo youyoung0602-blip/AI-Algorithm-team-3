@@ -1,0 +1,612 @@
+{
+  "generator": "heuristic_v18",
+  "generation_s": 34.64601070000208,
+  "geometry_s": 22.392239900000277,
+  "budget_s": 300.0,
+  "within_budget": true,
+  "python": "3.11.2 (tags/v3.11.2:878ead1, Feb  7 2023, 16:38:35) [MSC v.1934 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.4.6",
+  "shapely": "2.1.2",
+  "trimesh": "5.1.0",
+  "config_sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180",
+  "stl_sha256": "dc8ec2acec88920ae367ea4dc43bca71c65e0a2e7f2b00dc6efd2eca4742e56c",
+  "layers": [
+    {
+      "layer": 0,
+      "z_mm": 1.0,
+      "area_mm2": 104148.80773131497,
+      "coverage": 0.999034874421565,
+      "overfill": 7.041025653580577e-07,
+      "iou": 0.9990343566159364,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 1,
+      "z_mm": 3.0,
+      "area_mm2": 104149.39493387996,
+      "coverage": 0.9990350314538181,
+      "overfill": 6.678764511454063e-07,
+      "iou": 0.999034514492852,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 2,
+      "z_mm": 5.0,
+      "area_mm2": 104149.92423611993,
+      "coverage": 0.9990347171943483,
+      "overfill": 6.477407863719812e-07,
+      "iou": 0.9990342517937824,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 3,
+      "z_mm": 7.0,
+      "area_mm2": 104150.37705314482,
+      "coverage": 0.9990347562972018,
+      "overfill": 6.57584718512278e-07,
+      "iou": 0.9990342520204889,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 4,
+      "z_mm": 9.0,
+      "area_mm2": 104150.76771048477,
+      "coverage": 0.9990346978867769,
+      "overfill": 6.282854606596918e-07,
+      "iou": 0.9990342546752331,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 5,
+      "z_mm": 11.0,
+      "area_mm2": 104151.08654373008,
+      "coverage": 0.9990347392926824,
+      "overfill": 6.380697219002602e-07,
+      "iou": 0.9990342506218779,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 6,
+      "z_mm": 13.0,
+      "area_mm2": 104151.35284271999,
+      "coverage": 0.9990347527427041,
+      "overfill": 6.131640776367462e-07,
+      "iou": 0.9990342543799552,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 7,
+      "z_mm": 15.0,
+      "area_mm2": 104151.53291223488,
+      "coverage": 0.9990347650381706,
+      "overfill": 6.552331589367103e-07,
+      "iou": 0.9990342505641101,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 8,
+      "z_mm": 17.0,
+      "area_mm2": 104151.66851337504,
+      "coverage": 0.9990347355274297,
+      "overfill": 6.359213691647308e-07,
+      "iou": 0.9990342405563374,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 9,
+      "z_mm": 19.0,
+      "area_mm2": 104151.72778422503,
+      "coverage": 0.999034721043966,
+      "overfill": 6.185151484885756e-07,
+      "iou": 0.9990342488883573,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 10,
+      "z_mm": 21.0,
+      "area_mm2": 104151.72539726512,
+      "coverage": 0.9990346862743105,
+      "overfill": 6.019108128698125e-07,
+      "iou": 0.9990342376700954,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 11,
+      "z_mm": 23.0,
+      "area_mm2": 104151.65989331996,
+      "coverage": 0.999034745147431,
+      "overfill": 6.074540508886234e-07,
+      "iou": 0.9990342774666979,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 12,
+      "z_mm": 25.0,
+      "area_mm2": 104151.51614631011,
+      "coverage": 0.999034764282988,
+      "overfill": 6.346585192270893e-07,
+      "iou": 0.9990342470685694,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 13,
+      "z_mm": 27.0,
+      "area_mm2": 104151.32083727993,
+      "coverage": 0.9990347666134552,
+      "overfill": 6.215306504820782e-07,
+      "iou": 0.9990342885258289,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 14,
+      "z_mm": 29.0,
+      "area_mm2": 104151.05266788002,
+      "coverage": 0.9990346685103534,
+      "overfill": 6.145489755945488e-07,
+      "iou": 0.9990341950204118,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 15,
+      "z_mm": 31.0,
+      "area_mm2": 104150.72119474494,
+      "coverage": 0.9990347043618445,
+      "overfill": 6.282626301908423e-07,
+      "iou": 0.9990342365775883,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 16,
+      "z_mm": 33.0,
+      "area_mm2": 104150.32238182497,
+      "coverage": 0.9988690024122252,
+      "overfill": 0.0003825663322607562,
+      "iou": 0.9984869885392992,
+      "inset_ratio": 0.995,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 17,
+      "z_mm": 35.0,
+      "area_mm2": 104149.86227071004,
+      "coverage": 0.9990347986357521,
+      "overfill": 6.379546360571813e-07,
+      "iou": 0.999034272699674,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 18,
+      "z_mm": 37.0,
+      "area_mm2": 104149.32625478006,
+      "coverage": 0.9990348400217777,
+      "overfill": 6.802286475289705e-07,
+      "iou": 0.9990343369447359,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 19,
+      "z_mm": 39.0,
+      "area_mm2": 104148.73020048508,
+      "coverage": 0.9990459301534086,
+      "overfill": 7.245819564379115e-07,
+      "iou": 0.9990453782084967,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 20,
+      "z_mm": 41.0,
+      "area_mm2": 41572.735772185,
+      "coverage": 0.9999878646497369,
+      "overfill": 7.73043546164683e-06,
+      "iou": 0.9999806220747718,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 21,
+      "z_mm": 43.0,
+      "area_mm2": 41574.98483365501,
+      "coverage": 0.9999925496421407,
+      "overfill": 7.582073015134462e-06,
+      "iou": 0.9999854621739817,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 22,
+      "z_mm": 45.0,
+      "area_mm2": 41577.06748404498,
+      "coverage": 0.999992525995007,
+      "overfill": 7.559604475128064e-06,
+      "iou": 0.9999854879454011,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 23,
+      "z_mm": 47.0,
+      "area_mm2": 41578.98959335999,
+      "coverage": 0.9999926665108276,
+      "overfill": 7.597519708187906e-06,
+      "iou": 0.9999854859715798,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 24,
+      "z_mm": 49.0,
+      "area_mm2": 41580.747641775,
+      "coverage": 0.9999925902030998,
+      "overfill": 7.551892204577636e-06,
+      "iou": 0.9999854822455488,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 25,
+      "z_mm": 51.0,
+      "area_mm2": 41582.34160892002,
+      "coverage": 0.9999927805080617,
+      "overfill": 7.610899390629613e-06,
+      "iou": 0.9999854849030105,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 26,
+      "z_mm": 53.0,
+      "area_mm2": 41583.766240469995,
+      "coverage": 0.9999926728364806,
+      "overfill": 7.613402294922611e-06,
+      "iou": 0.999985430937063,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 27,
+      "z_mm": 55.0,
+      "area_mm2": 41585.026629659995,
+      "coverage": 0.9999925929132435,
+      "overfill": 7.5727562353100245e-06,
+      "iou": 0.9999854262138151,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 28,
+      "z_mm": 57.0,
+      "area_mm2": 41586.12426900997,
+      "coverage": 0.9999925907072285,
+      "overfill": 7.5933644678658955e-06,
+      "iou": 0.9999854521766129,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 29,
+      "z_mm": 59.0,
+      "area_mm2": 41587.06810539,
+      "coverage": 0.9999925973718751,
+      "overfill": 7.558981084941775e-06,
+      "iou": 0.9999853890387657,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 30,
+      "z_mm": 61.0,
+      "area_mm2": 41587.85037874001,
+      "coverage": 0.9999928657644643,
+      "overfill": 7.708302440855254e-06,
+      "iou": 0.9999854178836428,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 31,
+      "z_mm": 63.0,
+      "area_mm2": 41588.45091004001,
+      "coverage": 0.9999927676094342,
+      "overfill": 7.663518435309886e-06,
+      "iou": 0.999985365203892,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 32,
+      "z_mm": 65.0,
+      "area_mm2": 41588.901657530005,
+      "coverage": 0.9999925371689882,
+      "overfill": 7.562205844856071e-06,
+      "iou": 0.9999853239850532,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 33,
+      "z_mm": 67.0,
+      "area_mm2": 41589.188847325,
+      "coverage": 0.9999926837795244,
+      "overfill": 7.582376080499992e-06,
+      "iou": 0.9999854535052843,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 34,
+      "z_mm": 69.0,
+      "area_mm2": 41589.30500676499,
+      "coverage": 0.9999925971562893,
+      "overfill": 7.618171093792349e-06,
+      "iou": 0.9999853559059325,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 35,
+      "z_mm": 71.0,
+      "area_mm2": 41589.26172075501,
+      "coverage": 0.999992609114173,
+      "overfill": 7.639387412516183e-06,
+      "iou": 0.9999853293602,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 36,
+      "z_mm": 73.0,
+      "area_mm2": 41589.06647095001,
+      "coverage": 0.9999925549807616,
+      "overfill": 7.562497161403183e-06,
+      "iou": 0.9999853756172014,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 37,
+      "z_mm": 75.0,
+      "area_mm2": 41588.69235503001,
+      "coverage": 0.9999927190644171,
+      "overfill": 7.587405339876832e-06,
+      "iou": 0.9999853673259116,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 38,
+      "z_mm": 77.0,
+      "area_mm2": 41588.156892069994,
+      "coverage": 0.9999927053438367,
+      "overfill": 7.627058144967748e-06,
+      "iou": 0.9999853548574037,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 39,
+      "z_mm": 79.0,
+      "area_mm2": 41587.45889578499,
+      "coverage": 0.9999927408655634,
+      "overfill": 7.585881732012049e-06,
+      "iou": 0.9999853720985032,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 40,
+      "z_mm": 81.0,
+      "area_mm2": 41586.605969225,
+      "coverage": 0.9999926875003887,
+      "overfill": 7.63242904637007e-06,
+      "iou": 0.9999853500593409,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 41,
+      "z_mm": 83.0,
+      "area_mm2": 41585.57535852001,
+      "coverage": 0.9999926392609131,
+      "overfill": 7.6204472088800605e-06,
+      "iou": 0.9999852683614681,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 42,
+      "z_mm": 85.0,
+      "area_mm2": 41584.397104545,
+      "coverage": 0.9999928072362269,
+      "overfill": 7.552943751145761e-06,
+      "iou": 0.9999854222773356,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 43,
+      "z_mm": 87.0,
+      "area_mm2": 41583.041180135006,
+      "coverage": 0.9999927817835952,
+      "overfill": 7.613130576121449e-06,
+      "iou": 0.9999852999212152,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 44,
+      "z_mm": 89.0,
+      "area_mm2": 41581.524999954985,
+      "coverage": 0.9999927005078579,
+      "overfill": 7.55273663143438e-06,
+      "iou": 0.9999853909871117,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 45,
+      "z_mm": 91.0,
+      "area_mm2": 41579.85457167,
+      "coverage": 0.9999927611558986,
+      "overfill": 7.4745481472964865e-06,
+      "iou": 0.9999853661514322,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 46,
+      "z_mm": 93.0,
+      "area_mm2": 41578.01158030499,
+      "coverage": 0.9999928219060117,
+      "overfill": 7.599202502061945e-06,
+      "iou": 0.9999853978320644,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 47,
+      "z_mm": 95.0,
+      "area_mm2": 41576.003260515,
+      "coverage": 0.9999929552906242,
+      "overfill": 7.711063154820022e-06,
+      "iou": 0.9999854255130434,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 48,
+      "z_mm": 97.0,
+      "area_mm2": 41573.834688615,
+      "coverage": 0.999992789637226,
+      "overfill": 7.63687592934331e-06,
+      "iou": 0.9999853967285879,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    },
+    {
+      "layer": 49,
+      "z_mm": 99.0,
+      "area_mm2": 41571.509777754996,
+      "coverage": 0.9999878032578631,
+      "overfill": 7.721601047607731e-06,
+      "iou": 0.9999805223634219,
+      "inset_ratio": 1.0,
+      "spacing_ratio": 0.75,
+      "cache_hit": false
+    }
+  ],
+  "makespan_s": 92840.82140673924,
+  "deposition_s": {
+    "1": 20881.18936709486,
+    "2": 23982.443306684698,
+    "3": 23090.096189662367
+  },
+  "segments": 181921,
+  "collision_certificate": [
+    {
+      "active": 1,
+      "idle": 2,
+      "arm_margin_mm": 442.3002707178025,
+      "tcp_margin_mm": 492.3002707178025
+    },
+    {
+      "active": 1,
+      "idle": 3,
+      "arm_margin_mm": 442.3002707178025,
+      "tcp_margin_mm": 492.3002707178025
+    },
+    {
+      "active": 2,
+      "idle": 1,
+      "arm_margin_mm": 521.0205383300781,
+      "tcp_margin_mm": 571.0205383300781
+    },
+    {
+      "active": 2,
+      "idle": 3,
+      "arm_margin_mm": 442.3002707178025,
+      "tcp_margin_mm": 492.3002707178025
+    },
+    {
+      "active": 3,
+      "idle": 1,
+      "arm_margin_mm": 521.0205383300781,
+      "tcp_margin_mm": 571.0205383300781
+    },
+    {
+      "active": 3,
+      "idle": 2,
+      "arm_margin_mm": 442.3002707178025,
+      "tcp_margin_mm": 492.3002707178025
+    }
+  ],
+  "scheduling_policy": "serial activation, other robots at HOME"
+}

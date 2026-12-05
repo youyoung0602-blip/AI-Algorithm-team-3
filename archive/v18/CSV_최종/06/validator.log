@@ -1,0 +1,44 @@
+============================================================
+WAAM PATH VALIDATION RESULT
+============================================================
+Overall Result : PASS
+
+[Schedule]
+Makespan : 9139.98 s
+R1 : completion=9139.98 s | D=7104.25 s | T=936.96 s | W=1098.77 s
+R2 : completion=9139.98 s | D=230.00 s | T=704.69 s | W=8205.29 s
+R3 : completion=9139.98 s | D=73.75 s | T=90.33 s | W=8975.91 s
+
+[Robot XY Reach]
+R1 : max_xy=1461.84 mm | limit=1500.00 mm | xy_margin=38.16 mm | violations=0
+R2 : max_xy=1452.52 mm | limit=1500.00 mm | xy_margin=47.48 mm | violations=0
+R3 : max_xy=1354.14 mm | limit=1500.00 mm | xy_margin=145.86 mm | violations=0
+
+[Collision]
+ARM_ENVELOPE events: 0
+Minimum Arm safety margin: 641.71 mm (R1-R2; centerline 891.71 mm; required >= 250.00 mm)
+TCP_RADIUS events: 0
+Total events     : 0
+Minimum TCP distance : 891.71 mm (R1-R2; required >= 200.00 mm)
+Collision-free       : YES
+
+[Shape]
+Target volume    : 0.636 L
+Deposited volume : 0.633 L
+Underfill volume : 0.003 L
+Overfill volume  : 0.000 L
+Coverage         : 99.48 %
+Underfill        : 0.52 %
+Overfill         : 0.00 %
+IoU              : 99.48 %
+Failed layers    : 0 / 51 (0.00 %)
+Shape-valid      : YES
+
+[Failure Reasons]
+None
+
+[Warnings]
+None
+
+Results saved to: C:\Users\yenni\Downloads\waam_heuristic_v18\runs_all_v1\06\output\2026-11-12_233002
+============================================================

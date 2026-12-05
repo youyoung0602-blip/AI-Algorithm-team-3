@@ -1,0 +1,4 @@
+Layer 1/6: paths=10 IoU=99.52723% elapsed=9.00s
+Layer 6/6: paths=10 IoU=99.53043% elapsed=14.76s
+CSV READY: generation=14.957s; makespan=3666.496s
+Run official Validator separately. Generation does not imply PASS.

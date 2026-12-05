@@ -1,0 +1,87 @@
+Official loading_inputs: 0.0% | 입력 파일을 읽고 있습니다.
+Official loading_inputs: 100.0% | 입력 파일과 좌표계를 확인했습니다.
+Official collision: 0.0% | 충돌 시뮬레이션을 실행 중입니다.
+Official collision: 38.7% | 충돌 시뮬레이션을 실행 중입니다.
+Official collision: 77.7% | 충돌 시뮬레이션을 실행 중입니다.
+Official collision: 100.0% | 충돌 시뮬레이션을 실행 중입니다.
+Official deposition: 0.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 5.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 10.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 15.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 20.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 25.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 30.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 35.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 40.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 45.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 50.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 55.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 60.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 65.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 70.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 75.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 80.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 85.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 90.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 95.0% | 적층 Layer 형상을 생성 중입니다.
+Official deposition: 100.0% | 적층 Layer 형상을 생성 중입니다.
+Official target_slicing: 0.0% | Target STL을 slicing 중입니다.
+Official target_slicing: 16.7% | Target STL을 slicing 중입니다.
+Official target_slicing: 33.3% | Target STL을 slicing 중입니다.
+Official target_slicing: 50.0% | Target STL을 slicing 중입니다.
+Official target_slicing: 66.7% | Target STL을 slicing 중입니다.
+Official target_slicing: 83.3% | Target STL을 slicing 중입니다.
+Official target_slicing: 100.0% | Target STL을 slicing 중입니다.
+Official shape_metrics: 0.0% | Layer 형상 지표를 계산 중입니다.
+Official shape_metrics: 16.7% | Layer 형상 지표를 계산 중입니다.
+Official shape_metrics: 33.3% | Layer 형상 지표를 계산 중입니다.
+Official shape_metrics: 50.0% | Layer 형상 지표를 계산 중입니다.
+Official shape_metrics: 66.7% | Layer 형상 지표를 계산 중입니다.
+Official shape_metrics: 83.3% | Layer 형상 지표를 계산 중입니다.
+Official shape_metrics: 100.0% | Layer 형상 지표를 계산 중입니다.
+Official results: 0.0% | 결과 파일을 기록 중입니다.
+Official completed: 100.0% | Validation이 PASS로 완료됐습니다.
+============================================================
+WAAM PATH VALIDATION RESULT
+============================================================
+Overall Result : PASS
+
+[Schedule]
+Makespan : 1651.56 s
+R1 : completion=1651.56 s | D=574.99 s | T=61.43 s | W=1015.14 s
+R2 : completion=1651.56 s | D=429.02 s | T=63.18 s | W=1159.35 s
+R3 : completion=1651.56 s | D=456.68 s | T=66.25 s | W=1128.63 s
+
+[Robot XY Reach]
+R1 : max_xy=1499.87 mm | limit=1500.00 mm | xy_margin=0.13 mm | violations=0
+R2 : max_xy=1489.37 mm | limit=1500.00 mm | xy_margin=10.63 mm | violations=0
+R3 : max_xy=1499.80 mm | limit=1500.00 mm | xy_margin=0.20 mm | violations=0
+
+[Collision]
+ARM_ENVELOPE events: 0
+Minimum Arm safety margin: 580.51 mm (R2-R3; centerline 830.51 mm; required >= 250.00 mm)
+TCP_RADIUS events: 0
+Total events     : 0
+Minimum TCP distance : 830.51 mm (R2-R3; required >= 200.00 mm)
+Collision-free       : YES
+
+[Shape]
+Target volume    : 0.197 L
+Deposited volume : 0.195 L
+Underfill volume : 0.003 L
+Overfill volume  : 0.001 L
+Coverage         : 98.44 %
+Underfill        : 1.56 %
+Overfill         : 0.29 %
+IoU              : 98.15 %
+Failed layers    : 0 / 6 (0.00 %)
+Shape-valid      : YES
+
+[Failure Reasons]
+None
+
+[Warnings]
+None
+
+Results saved to: C:\Users\yenni\Downloads\waam_heuristic_v22\trial_v1\03\output\2026-12-01_185142
+============================================================
